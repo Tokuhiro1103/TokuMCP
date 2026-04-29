@@ -1,4 +1,7 @@
-from mcp.server.fastmcp import FastMCP  
+import os
+import sys
+
+from mcp.server.fastmcp import FastMCP  # pyright: ignore[reportMissingImports]
 
 from src.prompts.evaluate import register_prompts_evaluate_fit
 from src.prompts.interview import register_prompts_interview
@@ -11,6 +14,11 @@ from src.tools.search import register_tools_search
 from src.tools.skill_match import register_tools_skill_match
 from src.tools.skills import register_tools_skills
 from src.tools.work_history import register_tools_work_history
+from src.config import MCP_API_KEY, MCP_TRANSPORT, PORT, RATE_LIMIT_PER_MINUTE
+from src.security.auth import ApiKeyAuthConfig, ApiKeyAuthMiddleware
+from src.security.http_compat import EnsureStreamableHttpAcceptMiddleware
+from src.security.logger import JsonAccessLogMiddleware
+from src.security.rate_limiter import InMemoryRateLimitMiddleware, RateLimitConfig
 
 mcp = FastMCP("toku-portfolio")
 
@@ -29,4 +37,22 @@ register_prompts_evaluate_fit(mcp)
 register_prompts_summarize(mcp)
 
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    transport = os.environ.get("MCP_TRANSPORT", MCP_TRANSPORT)
+    if len(sys.argv) > 1:
+        transport = sys.argv[1]
+
+    if transport == "http":
+        # Streamable HTTP is served as a Starlette app. We attach middleware for auth/rate-limit/logging.
+        app = mcp.streamable_http_app()
+        app.add_middleware(JsonAccessLogMiddleware)
+        app.add_middleware(InMemoryRateLimitMiddleware, config=RateLimitConfig(per_minute=RATE_LIMIT_PER_MINUTE))
+        app.add_middleware(ApiKeyAuthMiddleware, config=ApiKeyAuthConfig(api_key=MCP_API_KEY))
+        # Ensure basic clients can talk to streamable-http without special Accept header.
+        # We wrap the ASGI app to guarantee this runs "outside" FastMCP's internal checks.
+        app = EnsureStreamableHttpAcceptMiddleware(app)
+
+        import uvicorn  # pyright: ignore[reportMissingImports]
+
+        uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", str(PORT))))
+    else:
+        mcp.run(transport="stdio")

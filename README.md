@@ -31,6 +31,50 @@ uv run python scripts/ingest.py
 uv run python server.py
 ```
 
+## HTTPモード（Phase 2）
+
+```bash
+# 例: PowerShell
+$env:MCP_API_KEY="your-secret-key-here"
+uv run python server.py http
+```
+
+### ローカル疎通（PowerShell例）
+
+Streamable HTTP は **セッションID + initialize** のハンドシェイクが必要です。
+
+1) セッションIDを取得（400になるが `mcp-session-id` ヘッダーが返る）
+
+```powershell
+$resp = $null
+try {
+  $resp = Invoke-WebRequest -Uri http://localhost:8000/mcp -Method POST `
+    -Headers @{ "Content-Type"="application/json"; "Authorization"="Bearer your-secret-key-here" } `
+    -Body '{ "jsonrpc":"2.0","method":"tools/list","id":1 }' -UseBasicParsing
+} catch {
+  $resp = $_.Exception.Response
+}
+$session = $resp.Headers["mcp-session-id"]
+$session
+```
+
+2) initialize を送る（以降のリクエストに `mcp-session-id` を付ける）
+
+```powershell
+$init = '{ "jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"local","version":"0"}} }'
+Invoke-WebRequest -Uri http://localhost:8000/mcp -Method POST `
+  -Headers @{ "Content-Type"="application/json"; "Authorization"="Bearer your-secret-key-here"; "mcp-session-id"=$session } `
+  -Body $init -UseBasicParsing
+```
+
+3) tools/list（200でツール一覧が返る）
+
+```powershell
+Invoke-WebRequest -Uri http://localhost:8000/mcp -Method POST `
+  -Headers @{ "Content-Type"="application/json"; "Authorization"="Bearer your-secret-key-here"; "mcp-session-id"=$session } `
+  -Body '{ "jsonrpc":"2.0","id":2,"method":"tools/list" }' -UseBasicParsing
+```
+
 ## Claude Desktop接続設定例
 
 ```json
