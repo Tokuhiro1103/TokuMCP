@@ -1,0 +1,38 @@
+{
+  "name": "Toku Sakemi",
+  "title": "AI Software Engineer",
+  "location": "Brisbane, Australia",
+  "origin": "Osaka, Japan",
+  "education": [
+    {
+      "institution": "Queensland University of Technology (QUT)",
+      "degree": "Master of Information Technology, Computer Science Major",
+      "period": "Feb 2024 - Dec 2025"
+    },
+    {
+      "institution": "Osaka City University",
+      "degree": "Bachelor of Arts, Sociology",
+      "period": "Apr 2016 - Mar 2020"
+    }
+  ],
+  "work_experience": [
+    {
+      "company": "Knowledge On Demand",
+      "role": "AI Software Engineer",
+      "period": "Feb 2026 - Present"
+    },
+    {
+      "company": "DMM Boost",
+      "role": "Customer Experience and Consultant",
+      "period": "Mar 2023 - Nov 2023"
+    },
+    {
+      "company": "Ishida Co",
+      "role": "Sales Representative",
+      "period": "Apr 2020 - Mar 2022"
+    }
+  ],
+  "technical_skills": ["JavaScript/TypeScript", "Python", "React/Next.js", "Node.js", "FastAPI", "Flask", "AWS", "Docker", "ChromaDB", "LangChain", "RAG", "MCP", "Swift/CoreBluetooth", "C#/.NET", "MongoDB", "PostgreSQL", "Supabase", "FFmpeg", "Git"],
+  "soft_skills": ["Bilingual (Japanese/English)", "Communication", "Mentoring", "Requirements Definition"],
+  "certifications": ["IELTS 6.5", "Small Vessel Operator's License (Japan)"]
+}

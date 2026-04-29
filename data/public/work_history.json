@@ -1,0 +1,46 @@
+{
+  "education": [
+    {
+      "institution": "Queensland University of Technology (QUT)",
+      "degree": "Master of Information Technology",
+      "major": "Computer Science",
+      "period": "Feb 2024 - Dec 2025",
+      "location": "Brisbane, Australia",
+      "description": "Application development, cloud computing, machine learning, UI/UX research, and software security."
+    },
+    {
+      "institution": "Osaka City University",
+      "degree": "Bachelor of Arts",
+      "major": "Sociology",
+      "period": "Apr 2016 - Mar 2020",
+      "location": "Osaka, Japan",
+      "description": "Liberal arts foundation with focus on sociology. Member of the sailing club."
+    }
+  ],
+  "work_experience": [
+    {
+      "company": "Knowledge On Demand",
+      "role": "AI Software Engineer",
+      "period": "Feb 2026 - Present",
+      "location": "Brisbane, Australia",
+      "description": "Building RAG systems, MCP server development, and AI proof-of-concept projects.",
+      "current": true
+    },
+    {
+      "company": "DMM Boost",
+      "role": "Customer Experience and Consultant",
+      "period": "Mar 2023 - Nov 2023",
+      "location": "Japan",
+      "description": "LINE Official Account tool onboarding, client consulting, and junior staff mentoring. Supported clients with low IT literacy. Mentee achieved fastest growth rate on the team.",
+      "current": false
+    },
+    {
+      "company": "Ishida Co",
+      "role": "Sales Representative",
+      "period": "Apr 2020 - Mar 2022",
+      "location": "Japan",
+      "description": "B2B sales of weighing equipment. Client proposals, product development project, and overseas distributor presentations. Led a new product development project translating client needs into technical requirements.",
+      "current": false
+    }
+  ]
+}
