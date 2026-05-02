@@ -14,7 +14,9 @@ COPY server.py ./
 COPY src/ ./src/
 COPY data/ ./data/
 COPY rag_documents/ ./rag_documents/
-COPY chroma_data/ ./chroma_data/
+COPY scripts/ ./scripts/
+# chroma_data/ は .gitignore のためソースZIPに無い。ビルド時に ingest で生成する。
+RUN mkdir -p chroma_data && uv run python scripts/ingest.py
 
 ENV MCP_TRANSPORT=http
 ENV PORT=8000

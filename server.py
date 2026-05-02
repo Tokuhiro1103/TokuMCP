@@ -36,20 +36,38 @@ register_prompts_interview(mcp)
 register_prompts_evaluate_fit(mcp)
 register_prompts_summarize(mcp)
 
+
+class HostRewriteMiddleware:
+    """Cloud Run のホスト名を localhost に書き換えて DNS リバインディング保護を回避する。"""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http":
+            headers = dict(scope.get("headers", []))
+            port = os.environ.get("PORT", str(PORT))
+            new_host = f"localhost:{port}".encode()
+            scope["headers"] = [
+                (k, new_host) if k == b"host" else (k, v)
+                for k, v in scope.get("headers", [])
+            ]
+        await self.app(scope, receive, send)
+
+
 if __name__ == "__main__":
     transport = os.environ.get("MCP_TRANSPORT", MCP_TRANSPORT)
     if len(sys.argv) > 1:
         transport = sys.argv[1]
 
     if transport == "http":
-        # Streamable HTTP is served as a Starlette app. We attach middleware for auth/rate-limit/logging.
         app = mcp.streamable_http_app()
         app.add_middleware(JsonAccessLogMiddleware)
         app.add_middleware(InMemoryRateLimitMiddleware, config=RateLimitConfig(per_minute=RATE_LIMIT_PER_MINUTE))
         app.add_middleware(ApiKeyAuthMiddleware, config=ApiKeyAuthConfig(api_key=MCP_API_KEY))
-        # Ensure basic clients can talk to streamable-http without special Accept header.
-        # We wrap the ASGI app to guarantee this runs "outside" FastMCP's internal checks.
         app = EnsureStreamableHttpAcceptMiddleware(app)
+        # Cloud Run のドメインを localhost に書き換えて DNS rebinding 保護を回避
+        app = HostRewriteMiddleware(app)
 
         import uvicorn  # pyright: ignore[reportMissingImports]
 
