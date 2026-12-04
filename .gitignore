@@ -5,3 +5,6 @@ __pycache__/
 chroma_data/
 .env
 toku_portfolio_mcp.egg-info/
+
+# Local learning notes (not published)
+docs/
