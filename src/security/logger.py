@@ -9,14 +9,7 @@ from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoin
 from starlette.requests import Request
 from starlette.responses import Response
 
-
-def _get_client_ip(request: Request) -> str:
-    xff = request.headers.get("x-forwarded-for")
-    if xff:
-        return xff.split(",")[0].strip()
-    if request.client:
-        return request.client.host
-    return "unknown"
+from src.security.client_ip import get_client_ip
 
 
 def _infer_target(request: Request) -> str:
@@ -48,7 +41,7 @@ class JsonAccessLogMiddleware(BaseHTTPMiddleware):
 
         payload = {
             "timestamp": int(time.time()),
-            "ip": _get_client_ip(request),
+            "ip": get_client_ip(request),
             "target": _infer_target(request),
             "status": response.status_code,
             "duration_ms": duration_ms,

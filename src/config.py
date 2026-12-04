@@ -19,8 +19,12 @@ DEFAULT_TOP_K = int(os.getenv("TOP_K", "5"))
 # Phase 2
 MCP_TRANSPORT = os.getenv("MCP_TRANSPORT", "stdio")  # stdio | http
 PORT = int(os.getenv("PORT", "8000"))
-MCP_API_KEY = os.getenv("MCP_API_KEY", "")
+# Strip so a trailing newline from Secret Manager / shell piping doesn't break auth.
+MCP_API_KEY = os.getenv("MCP_API_KEY", "").strip()
 RATE_LIMIT_PER_MINUTE = int(os.getenv("RATE_LIMIT_PER_MINUTE", "30"))
+# Number of proxies in front of the app that append to X-Forwarded-For.
+# Cloud Run (run.app URL) = 1. Set 0 to ignore the header (direct exposure).
+TRUSTED_PROXY_HOPS = int(os.getenv("TRUSTED_PROXY_HOPS", "1"))
 
 
 def load_json(filename: str) -> Any:

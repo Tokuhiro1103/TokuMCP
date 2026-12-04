@@ -8,6 +8,8 @@ from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoin
 from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 
+from src.security.client_ip import get_client_ip
+
 
 @dataclass(frozen=True)
 class RateLimitConfig:
@@ -20,18 +22,9 @@ class InMemoryRateLimitMiddleware(BaseHTTPMiddleware):
         self.config = config
         self._hits: dict[str, deque[float]] = defaultdict(deque)
 
-    def _client_ip(self, request: Request) -> str:
-        # Cloud Run / proxies: X-Forwarded-For may include multiple IPs
-        xff = request.headers.get("x-forwarded-for")
-        if xff:
-            return xff.split(",")[0].strip()
-        if request.client:
-            return request.client.host
-        return "unknown"
-
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
         limit = max(1, int(self.config.per_minute))
-        ip = self._client_ip(request)
+        ip = get_client_ip(request)
 
         now = time.time()
         window_start = now - 60.0
