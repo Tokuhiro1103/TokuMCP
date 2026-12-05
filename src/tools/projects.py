@@ -6,6 +6,7 @@ from mcp.server.fastmcp import FastMCP
 
 from src.config import load_json
 from src.security.filters import sanitize_response
+from src.tools.errors import tool_error
 
 
 def register_tools_projects(mcp: FastMCP) -> None:
@@ -28,8 +29,8 @@ def register_tools_projects(mcp: FastMCP) -> None:
                     if any(tech.lower() in t.lower() for t in p.get("tech_stack", []))
                 ]
             return sanitize_response({"count": len(filtered), "projects": filtered})
-        except Exception as e:
-            return {"error": f"Failed to load projects: {e}"}
+        except Exception:
+            return tool_error("Failed to load projects.")
 
     @mcp.tool()
     def get_project_detail(project_id: str) -> dict:
@@ -40,5 +41,5 @@ def register_tools_projects(mcp: FastMCP) -> None:
             if not project:
                 return {"error": f"Project not found: {project_id}"}
             return sanitize_response(project)
-        except Exception as e:
-            return {"error": f"Failed to load project detail: {e}"}
+        except Exception:
+            return tool_error("Failed to load project detail.")

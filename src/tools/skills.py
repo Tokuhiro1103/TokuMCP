@@ -6,6 +6,7 @@ from mcp.server.fastmcp import FastMCP
 
 from src.config import load_json
 from src.security.filters import sanitize_response
+from src.tools.errors import tool_error
 
 
 def register_tools_skills(mcp: FastMCP) -> None:
@@ -17,5 +18,5 @@ def register_tools_skills(mcp: FastMCP) -> None:
             if category:
                 skills = [s for s in skills if s.get("category", "").lower() == category.lower()]
             return sanitize_response({"count": len(skills), "skills": skills})
-        except Exception as e:
-            return {"error": f"Failed to load skills: {e}"}
+        except Exception:
+            return tool_error("Failed to load skills.")

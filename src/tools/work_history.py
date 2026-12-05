@@ -4,6 +4,7 @@ from mcp.server.fastmcp import FastMCP
 
 from src.config import load_json
 from src.security.filters import sanitize_response
+from src.tools.errors import tool_error
 
 
 def register_tools_work_history(mcp: FastMCP) -> None:
@@ -13,5 +14,5 @@ def register_tools_work_history(mcp: FastMCP) -> None:
         try:
             work_history = load_json("work_history.json")
             return sanitize_response(work_history)
-        except Exception as e:
-            return {"error": f"Failed to load work history: {e}"}
+        except Exception:
+            return tool_error("Failed to load work history.")
