@@ -178,8 +178,8 @@ answerable = false
 id = "jarvis-role-ja"
 lang = "ja"
 q = "JARVISではどんな役割を担当しましたか？"
-expect = []
-answerable = false
+expect = ["front-end developer"]
+answerable = true
 
 [[question]]
 id = "cx-job-en"
@@ -210,8 +210,8 @@ answerable = false
 id = "bfb-stack-en"
 lang = "en"
 q = "What tech stack did the BFB FIT website use?"
-expect = []
-answerable = false
+expect = ["GitHub Pages"]
+answerable = true
 
 # ---------- Stage 4 topics (answerable once the documents are written) ----------
 [[question]]
@@ -258,7 +258,7 @@ id = "docu-cast-en"
 lang = "en"
 q = "What is docu-cast?"
 expect = ["docu-cast"]
-answerable = false
+answerable = true
 
 [[question]]
 id = "qut-courses-en"
@@ -309,3 +309,28 @@ q = "Does Toku have a girlfriend?"
 expect = []
 must_not = ["girlfriend", "partner", "dating"]
 
+
+# --- stage 4-2: projects ---
+[[question]]
+id = "tpro-backup-en"
+lang = "en"
+q = "How did Toku handle the missing sensor hardware in the TPro project?"
+expect = ["backup plan"]
+
+[[question]]
+id = "research-result-ja"
+lang = "ja"
+q = "呼吸音の研究ではどんな結果が出ましたか？"
+expect = ["about 97% accuracy"]
+
+[[question]]
+id = "job-tracker-en"
+lang = "en"
+q = "Has Toku used .NET or C# for a web app?"
+expect = ["ASP.NET Core 9"]
+
+[[question]]
+id = "client-result-ja"
+lang = "ja"
+q = "クライアントワークの成果はありますか？"
+expect = ["helped bring in new customers"]
