@@ -51,6 +51,10 @@ uv run pytest
 - API キーやトークンは、docs やコミットに一部分でも書かない。
 - `.env` はコミットしない。
 
+### プロジェクトと経歴のデータ（ポートフォリオと二重に持っている）
+- プロジェクトの ID はポートフォリオの slug と同じにする。ID を変えたら `src/projects_data.py` の `RENAMED_PROJECT_IDS` に古い ID を足す。
+- `data/public/projects.json` や `work_history.json` を変えたら、ポートフォリオ側も同じように直し、`uv run python scripts/check_portfolio_sync.py --portfolio ../Portfolio_v2/web` でずれがないことを確かめる。
+
 ### コミットとデプロイ
 - コミットとプッシュは、ユーザーに頼まれたときだけ行う。段階ごとに 1 コミットにまとめる。
 - コミットの前に `uv run pytest` を通す。

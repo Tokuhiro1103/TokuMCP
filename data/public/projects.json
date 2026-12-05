@@ -12,7 +12,10 @@
         "Librosa",
         "NumPy",
         "pandas",
-        "scipy"
+        "scipy",
+        "SoundFile",
+        "Git",
+        "GitHub"
       ],
       "role": "Solo researcher",
       "highlights": [
@@ -25,15 +28,28 @@
     },
     {
       "id": "voicemail-audio-manager",
-      "name": "AWS Audio Processing Microservice",
+      "name": "Voicemail Audio Manager (AWS Audio Processing Microservice)",
       "category": "Cloud",
       "summary": "Microservice-architecture audio processing system on AWS.",
       "description": "Designed and built a microservice audio processing system on AWS. Handled Dockerizing applications, deploying behind a load balancer, designing asynchronous job queues, and implementing event-driven processing.",
       "tech_stack": [
-        "AWS (ECS, ALB, SQS, Lambda, S3, Cognito)",
-        "Docker",
+        "AWS",
+        "ECS Fargate",
+        "ECR",
+        "ALB",
+        "SQS",
+        "Lambda",
+        "S3",
+        "Cognito",
+        "CloudWatch",
+        "Terraform",
         "Node.js",
-        "Terraform"
+        "Express",
+        "JavaScript",
+        "FFmpeg",
+        "Docker",
+        "Docker Compose",
+        "Git"
       ],
       "role": "team project",
       "highlights": [
@@ -46,7 +62,7 @@
     },
     {
       "id": "gravityfit-tpro",
-      "name": "GravityFit TPro iOS App",
+      "name": "TPro Application (GravityFit TPro iOS App)",
       "category": "Mobile",
       "summary": "iOS prototype with BLE sensor integration for posture tracking.",
       "description": "Collaborative project with GravityFit. Developed a prototype iOS app that works with the TPro sensor for posture and core engagement tracking. Responsible for the BLE communication layer using CoreBluetooth.",
@@ -66,7 +82,7 @@
     },
     {
       "id": "music-playlist-app",
-      "name": "Music Playlist Full-Stack App",
+      "name": "API Development (Music Playlist Full-Stack App)",
       "category": "Full-stack",
       "summary": "Full-stack music playlist app with REST API, React web, and React Native mobile.",
       "description": "Full-stack application with a Node.js/Express REST API, React web frontend, and React Native (Expo) mobile app. Features include JWT auth, playlist CRUD, shake-to-create, and push notifications.",
@@ -76,7 +92,9 @@
         "Express",
         "MongoDB",
         "React Native",
-        "Expo"
+        "Expo",
+        "JavaScript",
+        "JWT"
       ],
       "role": "Full-stack developer",
       "highlights": [
@@ -178,7 +196,7 @@
     },
     {
       "id": "my-future",
-      "name": "Code Network Winter Hackathon Project",
+      "name": "My Future (Code Network Winter Hackathon Project)",
       "category": "Frontend",
       "summary": "Government project tracking platform built during a two-day hackathon at QUT.",
       "description": "Built during a two-day winter hackathon by Code Network at QUT. The team created a platform for government teams to publish projects and progress updates so citizens can track what's happening. Personally responsible for the overall frontend implementation.",
@@ -304,7 +322,9 @@
         "Tailwind CSS",
         "Anthropic Claude API",
         "MCP",
-        "EmailJS"
+        "EmailJS",
+        "Docker",
+        "Google Cloud Run"
       ],
       "role": "Solo developer (personal project)",
       "highlights": [
@@ -329,6 +349,7 @@
         "Sentence Transformers",
         "multilingual-e5-base",
         "Docker",
+        "Google Cloud Run",
         "Starlette",
         "Uvicorn"
       ],
