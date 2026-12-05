@@ -363,6 +363,75 @@
       ],
       "github_url": null,
       "period": null
+    },
+    {
+      "id": "docu-cast",
+      "name": "docu-cast",
+      "category": "Cloud",
+      "summary": "AWS microservices app that turns a PDF or web article into a summary and podcast-style audio.",
+      "description": "Personal project built alone in about five and a half weeks (July - August 2026) to rebuild, on a practical subject, the AWS services used in a QUT Cloud Computing pair project. CloudFront serves the static Next.js front end, audio from S3 and the API through an ALB; an API service and a worker service run on ECS Fargate, connected by SQS with a dead-letter queue; three Lambda functions handle upload events, failed jobs and daily cleanup. Summaries come from Amazon Bedrock (Claude Haiku 4.5) and audio from Amazon Polly. All 106 resources were imported into Terraform with no plan changes. All AWS resources were deleted after verification to keep costs at zero.",
+      "tech_stack": [
+        "Next.js",
+        "TypeScript",
+        "shadcn/ui",
+        "Node.js",
+        "Express",
+        "AWS",
+        "CloudFront",
+        "S3",
+        "ALB",
+        "ECS Fargate",
+        "SQS",
+        "Lambda",
+        "EventBridge",
+        "DynamoDB",
+        "ElastiCache",
+        "Cognito",
+        "Amazon Bedrock",
+        "Amazon Polly",
+        "Terraform",
+        "Docker"
+      ],
+      "role": "Solo developer (personal project)",
+      "highlights": [
+        "Requirements, basic and detailed design before implementation",
+        "Presigned URL uploads and queue-depth auto scaling",
+        "All 106 resources imported into Terraform with zero plan changes",
+        "Cost estimate vs actual billing comparison"
+      ],
+      "github_url": null,
+      "period": "2026"
+    },
+    {
+      "id": "job-application-tracker",
+      "name": "Job Application Tracker",
+      "category": "Full-stack",
+      "summary": "Career CRM for job applications, companies and tech tags, with an AI service that analyses job descriptions.",
+      "description": "Personal full-stack project built in May 2026 with the Microsoft stack, which appears often in job postings in Australia and Japan. ASP.NET Core 9 Web API with Entity Framework Core and SQL Server, JWT authentication and BCrypt; React + TypeScript front end; Docker. A separate Python FastAPI service sends a job description to Claude and returns a summary and tech tags as JSON. Built a quick prototype and a cleaner main version in parallel from a requirements document; the public repository is the prototype.",
+      "tech_stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "React Router",
+        "ASP.NET Core",
+        "C#",
+        "EF Core",
+        "SQL Server",
+        "JWT",
+        "Python",
+        "FastAPI",
+        "Anthropic Claude API",
+        "Docker"
+      ],
+      "role": "Solo developer (personal project)",
+      "highlights": [
+        "No repository pattern on top of EF Core (DbSet/DbContext already are one)",
+        "Explicit link entity for applications and tags",
+        "AI service returns standardised tech tags as JSON"
+      ],
+      "github_url": "https://github.com/Tokuhiro1103/Job_Application_Tracker_Sub",
+      "period": "2026"
     }
   ]
 }

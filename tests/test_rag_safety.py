@@ -13,6 +13,11 @@ def test_contact_details_are_found():
 def test_secret_like_strings_are_found():
     assert "secret" in kinds("key: sk-ant-abcdefghijklmnop")
     assert "secret" in kinds("AKIAABCDEFGHIJKLMNOP")
+    assert "secret" in kinds("token: " + "aZ3x9Qp2Lm7Rt5Vb8Nc4Kd6Wf1Gh0Js2Yu4Ei6Oo8")  # long random string
+
+
+def test_long_url_paths_are_not_secrets():
+    assert kinds('"github_url": "https://github.com/Someone/Job_Application_Tracker_Sub_Repository"') == []
 
 
 def test_blocked_words_are_found_as_whole_words_only():

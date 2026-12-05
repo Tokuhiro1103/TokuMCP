@@ -48,8 +48,11 @@ _SECRET_LIKE = re.compile(
     r"|AKIA[0-9A-Z]{16}"  # AWS access key ID
     r"|gh[pousr]_[A-Za-z0-9]{20,}"  # GitHub tokens
     r"|AIza[0-9A-Za-z_-]{30,}"  # Google API key
-    r"|\b[A-Za-z0-9+/_-]{40,}\b"  # any long random-looking string
 )
+# Any long random-looking string. Checked with URLs removed, because a long
+# repository path such as github.com/<user>/<long_repo_name> looks the same.
+_LONG_TOKEN = re.compile(r"\b[A-Za-z0-9+/_-]{40,}\b")
+_URL = re.compile(r"https?://\S+")
 
 
 @dataclass(frozen=True)
@@ -87,6 +90,8 @@ def scan_text(text: str, path: str, words: list[str]) -> list[Finding]:
             if 9 <= sum(ch.isdigit() for ch in m.group(0)) <= 13:
                 findings.append(Finding(path, number, "phone", m.group(0)))
         for m in _SECRET_LIKE.finditer(line):
+            findings.append(Finding(path, number, "secret", m.group(0)[:12] + "..."))
+        for m in _LONG_TOKEN.finditer(_URL.sub(" ", line)):
             findings.append(Finding(path, number, "secret", m.group(0)[:12] + "..."))
         for word, pattern in patterns:
             if pattern.search(line):
