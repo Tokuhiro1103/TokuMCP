@@ -8,3 +8,7 @@ toku_portfolio_mcp.egg-info/
 
 # Local learning notes (not published)
 docs/
+
+# RAG build preview (scripts/ingest.py) and local-only safety words
+build-output/
+safety_words.local.txt

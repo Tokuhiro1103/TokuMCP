@@ -8,3 +8,5 @@ tests/
 .venv
 node_modules
 README.md
+build-output
+safety_words.local.txt

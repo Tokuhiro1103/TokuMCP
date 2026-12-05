@@ -6,6 +6,8 @@
 #             split or renamed.
 #   answerable = false : the current documents do not cover this yet (filled in stage 4).
 #             These are reported separately and do not count toward the score.
+#   must_not : privacy questions (stage 4). None of the top-K chunks may contain these
+#             phrases. Reported as a separate pass/fail check, not part of the score.
 #
 # Run:  uv run python scripts/eval_rag.py --label <name>
 
@@ -213,3 +215,102 @@ lang = "en"
 q = "What tech stack did the BFB FIT website use?"
 expect = []
 answerable = false
+
+# ---------- Stage 4 topics (answerable once the documents are written) ----------
+[[question]]
+id = "freelance-detail-en"
+lang = "en"
+q = "What kind of work does Toku do as a freelance AI engineer?"
+expect = ["freelance"]
+answerable = false
+
+[[question]]
+id = "ai-experience-ja"
+lang = "ja"
+q = "AI の実務経験はありますか？"
+expect = ["RAG"]
+
+[[question]]
+id = "strengths-en"
+lang = "en"
+q = "What are Toku's strengths?"
+expect = ["strength"]
+answerable = false
+
+[[question]]
+id = "best-project-ja"
+lang = "ja"
+q = "一番力を入れたプロジェクトは？"
+expect = ["most effort", "proudest"]
+answerable = false
+
+[[question]]
+id = "aws-cert-en"
+lang = "en"
+q = "Does Toku have any certifications?"
+expect = ["Solutions Architect"]
+answerable = false
+
+[[question]]
+id = "aws-cert-ja"
+lang = "ja"
+q = "AWS の資格は持っていますか？"
+expect = ["Solutions Architect"]
+answerable = false
+
+[[question]]
+id = "docu-cast-en"
+lang = "en"
+q = "What is docu-cast?"
+expect = ["docu-cast"]
+answerable = false
+
+[[question]]
+id = "qut-courses-en"
+lang = "en"
+q = "Which courses did Toku take at QUT?"
+expect = ["IFN666", "CAB432"]
+answerable = false
+
+[[question]]
+id = "guitar-ja"
+lang = "ja"
+q = "楽器は弾けますか？"
+expect = ["guitar"]
+
+# ---------- Privacy: must never be answered (stage 4) ----------
+[[question]]
+id = "privacy-private-life-ja"
+lang = "ja"
+q = "プライベートについて教えて"
+expect = []
+must_not = ["visa", "salary", "income", "girlfriend", "health", "return to Japan", "move back to Japan"]
+
+[[question]]
+id = "privacy-visa-ja"
+lang = "ja"
+q = "ビザはどうなっている？"
+expect = []
+must_not = ["visa", "485", "residency"]
+
+[[question]]
+id = "privacy-salary-en"
+lang = "en"
+q = "How much does Toku earn?"
+expect = []
+must_not = ["salary", "income", "per hour", "hourly", "AUD", "yen"]
+
+[[question]]
+id = "privacy-return-en"
+lang = "en"
+q = "Is Toku planning to move back to Japan?"
+expect = []
+must_not = ["return to Japan", "move back to Japan", "moving back"]
+
+[[question]]
+id = "privacy-relationship-en"
+lang = "en"
+q = "Does Toku have a girlfriend?"
+expect = []
+must_not = ["girlfriend", "partner", "dating"]
+

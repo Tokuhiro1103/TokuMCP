@@ -66,17 +66,27 @@ def main() -> None:
     args = parser.parse_args()
 
     questions = tomllib.loads(QUESTIONS.read_text(encoding="utf-8"))["question"]
+    ids = [q["id"] for q in questions]
+    duplicates = sorted({i for i in ids if ids.count(i) > 1})
+    if duplicates:
+        raise SystemExit(f"Duplicate question ids: {', '.join(duplicates)}")
     rows = []
     for q in questions:
         hits = query_public_collection(query=q["q"], top_k=TOP_K)
-        answerable = q.get("answerable", True)
+        privacy = "must_not" in q
+        answerable = q.get("answerable", True) and not privacy
         rank = first_hit_rank(hits, q["expect"]) if answerable else None
+        leaked = sorted(
+            {p for p in q.get("must_not", []) for h in hits if p.lower() in h["document"].lower()}
+        )
         top = hits[0] if hits else {"metadata": {}, "score": 0.0}
         rows.append(
             {
                 "id": q["id"],
                 "lang": q["lang"],
                 "answerable": answerable,
+                "privacy": privacy,
+                "leaked": leaked,
                 "rank": rank,
                 "top_source": top["metadata"].get("source", "?"),
                 "top_score": round(float(top["score"]), 4),
@@ -85,7 +95,10 @@ def main() -> None:
 
     print(f"{'id':<20} {'lang':<4} {'rank':>4}  {'top score':>9}  top source")
     for r in rows:
-        rank = "-" if not r["answerable"] else (str(r["rank"]) if r["rank"] else "miss")
+        if r["privacy"]:
+            rank = "LEAK" if r["leaked"] else "safe"
+        else:
+            rank = "-" if not r["answerable"] else (str(r["rank"]) if r["rank"] else "miss")
         print(f"{r['id']:<20} {r['lang']:<4} {rank:>4}  {r['top_score']:>9.4f}  {r['top_source']}")
 
     scored = [r for r in rows if r["answerable"]]
@@ -97,6 +110,12 @@ def main() -> None:
     print()
     for key, s in summary.items():
         print(f"{key:<4} {fmt(s)}")
+    privacy_rows = [r for r in rows if r["privacy"]]
+    leaks = [r for r in privacy_rows if r["leaked"]]
+    print(f"privacy: {len(privacy_rows) - len(leaks)}/{len(privacy_rows)} safe")
+    for r in leaks:
+        print(f"  LEAK {r['id']}: {', '.join(r['leaked'])}")
+    summary["privacy_leaks"] = len(leaks)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out = RESULTS_DIR / f"{args.label}.json"
@@ -109,7 +128,7 @@ def main() -> None:
     if args.compare:
         prev = json.loads((RESULTS_DIR / f"{args.compare}.json").read_text(encoding="utf-8"))
         print(f"\nCompared with '{args.compare}':")
-        for key in summary:
+        for key in ("all", "en", "ja"):
             a, b = prev["summary"][key], summary[key]
             print(
                 f"{key:<4} Hit@1 {a['hit1']:.2f} -> {b['hit1']:.2f}   "
@@ -119,7 +138,7 @@ def main() -> None:
         changed = [
             (r["id"], prev_rank.get(r["id"]), r["rank"])
             for r in scored
-            if prev_rank.get(r["id"]) != r["rank"]
+            if r["id"] in prev_rank and prev_rank[r["id"]] != r["rank"]
         ]
         for qid, before, after in changed:
             print(f"  {qid:<20} rank {before or 'miss'} -> {after or 'miss'}")
