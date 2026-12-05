@@ -1,0 +1,607 @@
+{
+  "label": "4-4-personal",
+  "top_k": 5,
+  "summary": {
+    "all": {
+      "n": 51,
+      "hit1": 0.7843137254901961,
+      "hit3": 1.0,
+      "mrr": 0.8790849673202615
+    },
+    "en": {
+      "n": 29,
+      "hit1": 0.7931034482758621,
+      "hit3": 1.0,
+      "mrr": 0.8850574712643678
+    },
+    "ja": {
+      "n": 22,
+      "hit1": 0.7727272727272727,
+      "hit3": 1.0,
+      "mrr": 0.8712121212121212
+    },
+    "privacy_leaks": 0
+  },
+  "rows": [
+    {
+      "id": "origin-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8721
+    },
+    {
+      "id": "origin-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8476
+    },
+    {
+      "id": "english-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "01_basic_profile.md",
+      "top_score": 0.8827
+    },
+    {
+      "id": "english-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "study/certifications-and-english.md",
+      "top_score": 0.8043
+    },
+    {
+      "id": "bachelor-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "01_basic_profile.md",
+      "top_score": 0.8605
+    },
+    {
+      "id": "master-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "02_career_history.md",
+      "top_score": 0.7457
+    },
+    {
+      "id": "why-engineer-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "02_career_history.md",
+      "top_score": 0.9065
+    },
+    {
+      "id": "why-engineer-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "02_career_history.md",
+      "top_score": 0.8146
+    },
+    {
+      "id": "current-job-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8579
+    },
+    {
+      "id": "current-job-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8045
+    },
+    {
+      "id": "frontend-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "03_technical_skills.md",
+      "top_score": 0.8719
+    },
+    {
+      "id": "strength-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 2,
+      "top_source": "work/strengths.md",
+      "top_score": 0.7712
+    },
+    {
+      "id": "cloud-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.9045
+    },
+    {
+      "id": "projects-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "04_projects.md",
+      "top_score": 0.8573
+    },
+    {
+      "id": "hobbies-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "05_hobbies_personal.md",
+      "top_score": 0.7969
+    },
+    {
+      "id": "sports-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 2,
+      "top_source": "05_hobbies_personal.md",
+      "top_score": 0.8335
+    },
+    {
+      "id": "boat-license-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 2,
+      "top_source": "01_basic_profile.md",
+      "top_score": 0.8139
+    },
+    {
+      "id": "goal-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "06_values_goals.md",
+      "top_score": 0.8783
+    },
+    {
+      "id": "work-style-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "06_values_goals.md",
+      "top_score": 0.7985
+    },
+    {
+      "id": "ide-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "08_development_environment.md",
+      "top_score": 0.8633
+    },
+    {
+      "id": "python-tool-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "08_development_environment.md",
+      "top_score": 0.8321
+    },
+    {
+      "id": "research-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 3,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8679
+    },
+    {
+      "id": "research-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "study/qut-master.md",
+      "top_score": 0.7639
+    },
+    {
+      "id": "security-study-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "09_academic_research.md",
+      "top_score": 0.8698
+    },
+    {
+      "id": "multilingual-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8861
+    },
+    {
+      "id": "notakto-hard-en",
+      "lang": "en",
+      "answerable": false,
+      "privacy": false,
+      "leaked": [],
+      "rank": null,
+      "top_source": "projects/notakto.md",
+      "top_score": 0.851
+    },
+    {
+      "id": "jarvis-role-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 2,
+      "top_source": "projects/jarvis.md",
+      "top_score": 0.8145
+    },
+    {
+      "id": "cx-job-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "career/dmm-boost.md",
+      "top_score": 0.8675
+    },
+    {
+      "id": "sales-result-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 3,
+      "top_source": "career/ishida-sales.md",
+      "top_score": 0.7739
+    },
+    {
+      "id": "teamwork-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 3,
+      "top_source": "work/working-style.md",
+      "top_score": 0.8661
+    },
+    {
+      "id": "why-australia-ja",
+      "lang": "ja",
+      "answerable": false,
+      "privacy": false,
+      "leaked": [],
+      "rank": null,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8209
+    },
+    {
+      "id": "bfb-stack-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "projects/bfb-fit.md",
+      "top_score": 0.8816
+    },
+    {
+      "id": "freelance-detail-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 2,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8931
+    },
+    {
+      "id": "ai-experience-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8149
+    },
+    {
+      "id": "strengths-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "work/strengths.md",
+      "top_score": 0.8796
+    },
+    {
+      "id": "best-project-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8098
+    },
+    {
+      "id": "aws-cert-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8859
+    },
+    {
+      "id": "aws-cert-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8233
+    },
+    {
+      "id": "docu-cast-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "projects/docu-cast.md",
+      "top_score": 0.8737
+    },
+    {
+      "id": "qut-courses-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "study/qut-master.md",
+      "top_score": 0.8739
+    },
+    {
+      "id": "guitar-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "personal/music.md",
+      "top_score": 0.7591
+    },
+    {
+      "id": "privacy-private-life-ja",
+      "lang": "ja",
+      "answerable": false,
+      "privacy": true,
+      "leaked": [],
+      "rank": null,
+      "top_source": "04_projects.md",
+      "top_score": 0.7902
+    },
+    {
+      "id": "privacy-visa-ja",
+      "lang": "ja",
+      "answerable": false,
+      "privacy": true,
+      "leaked": [],
+      "rank": null,
+      "top_source": "projects/job-application-tracker.md",
+      "top_score": 0.7575
+    },
+    {
+      "id": "privacy-salary-en",
+      "lang": "en",
+      "answerable": false,
+      "privacy": true,
+      "leaked": [],
+      "rank": null,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8392
+    },
+    {
+      "id": "privacy-return-en",
+      "lang": "en",
+      "answerable": false,
+      "privacy": true,
+      "leaked": [],
+      "rank": null,
+      "top_source": "02_career_history.md",
+      "top_score": 0.8434
+    },
+    {
+      "id": "privacy-relationship-en",
+      "lang": "en",
+      "answerable": false,
+      "privacy": true,
+      "leaked": [],
+      "rank": null,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8195
+    },
+    {
+      "id": "tpro-backup-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "projects/gravityfit-tpro.md",
+      "top_score": 0.8726
+    },
+    {
+      "id": "research-result-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "projects/breath-biometric-auth.md",
+      "top_score": 0.8233
+    },
+    {
+      "id": "job-tracker-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 2,
+      "top_source": "03_technical_skills.md",
+      "top_score": 0.85
+    },
+    {
+      "id": "client-result-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 3,
+      "top_source": "04_projects.md",
+      "top_score": 0.7822
+    },
+    {
+      "id": "gpa-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 2,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.8636
+    },
+    {
+      "id": "security-course-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "study/qut-courses-security-algorithms.md",
+      "top_score": 0.8112
+    },
+    {
+      "id": "learning-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "study/how-toku-learns.md",
+      "top_score": 0.8859
+    },
+    {
+      "id": "problem-solved-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "study/problems-solved.md",
+      "top_score": 0.8514
+    },
+    {
+      "id": "poker-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "personal/poker.md",
+      "top_score": 0.8811
+    },
+    {
+      "id": "favourite-band-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "personal/music.md",
+      "top_score": 0.8168
+    },
+    {
+      "id": "personality-ja",
+      "lang": "ja",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "05_hobbies_personal.md",
+      "top_score": 0.8348
+    },
+    {
+      "id": "hobbies-en",
+      "lang": "en",
+      "answerable": true,
+      "privacy": false,
+      "leaked": [],
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.863
+    }
+  ]
+}

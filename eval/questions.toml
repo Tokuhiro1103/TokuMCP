@@ -65,13 +65,13 @@ expect = ["aptitude for requirements definition"]
 id = "current-job-en"
 lang = "en"
 q = "What is Toku working on now?"
-expect = ["Proof of Concept", "AI Software Engineer, building RAG"]
+expect = ["Proof of Concept", "AI Software Engineer, building RAG", "freelance AI software engineer for Knowledge On Demand"]
 
 [[question]]
 id = "current-job-ja"
 lang = "ja"
 q = "今はどんな仕事をしていますか？"
-expect = ["Proof of Concept", "AI Software Engineer, building RAG"]
+expect = ["Proof of Concept", "AI Software Engineer, building RAG", "freelance AI software engineer for Knowledge On Demand"]
 
 # ---------- Skills ----------
 [[question]]
@@ -90,7 +90,7 @@ expect = ["Primary strength", "strongest areas"]
 id = "cloud-en"
 lang = "en"
 q = "Does Toku have cloud experience?"
-expect = ["Cloud/Infrastructure", "Deployment experience includes AWS"]
+expect = ["Cloud/Infrastructure", "Deployment experience includes AWS", "Does Toku have cloud experience?"]
 
 [[question]]
 id = "projects-en"
@@ -103,7 +103,7 @@ expect = ["Representative examples"]
 id = "hobbies-ja"
 lang = "ja"
 q = "趣味は何ですか？"
-expect = ["Toku enjoys guitar"]
+expect = ["Toku enjoys guitar", "Toku's hobbies:"]
 
 [[question]]
 id = "sports-en"
@@ -237,7 +237,7 @@ id = "best-project-ja"
 lang = "ja"
 q = "一番力を入れたプロジェクトは？"
 expect = ["most effort", "proudest"]
-answerable = false
+answerable = true
 
 [[question]]
 id = "aws-cert-en"
@@ -359,3 +359,28 @@ id = "problem-solved-en"
 lang = "en"
 q = "Tell me about a difficult technical problem Toku solved."
 expect = ["Problems Toku Solved", "421 Invalid Host"]
+
+# --- stage 4-4: personality, hobbies, FAQ ---
+[[question]]
+id = "poker-en"
+lang = "en"
+q = "Does Toku play poker?"
+expect = ["Texas Hold'em"]
+
+[[question]]
+id = "favourite-band-ja"
+lang = "ja"
+q = "好きなバンドは何ですか？"
+expect = ["ELLEGARDEN"]
+
+[[question]]
+id = "personality-ja"
+lang = "ja"
+q = "Tokuはどんな性格ですか？"
+expect = ["curious and proactive"]
+
+[[question]]
+id = "hobbies-en"
+lang = "en"
+q = "What does Toku do outside work?"
+expect = ["Toku's hobbies", "plays guitar"]

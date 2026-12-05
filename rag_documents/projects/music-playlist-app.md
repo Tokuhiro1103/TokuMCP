@@ -10,6 +10,8 @@ The Music Playlist app ("API Development" on Toku's portfolio) is a full-stack p
 
 Users register and log in with JWT, then create, edit and delete playlists, and browse artists and songs.
 
+Toku says this is the project he put the most effort into: IFN666 felt like the most practical course of his degree, he enjoyed building the app, and he received a 7, the highest grade.
+
 ## Back End and Web Client of the Music Playlist App
 
 The back end uses Express with Mongoose models for playlists, songs, artists and users. Passwords are hashed with bcrypt, input is validated with express-validator, Helmet sets security headers, and express-rate-limit allows 100 requests a minute. Lists are paginated with page links in the HTTP Link header, and the owner of a playlist always comes from the JWT, never from the request body.
