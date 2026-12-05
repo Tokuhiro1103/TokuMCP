@@ -1,26 +1,46 @@
 {
   "projects": [
     {
-      "id": "breath-sound-auth",
+      "id": "breath-biometric-auth",
       "name": "Breath Sound Biometric Authentication System",
       "category": "AI/ML",
       "summary": "Biometric authentication using breath sounds captured via smartphone microphone.",
       "description": "Research project exploring the feasibility of using breath sounds for biometric authentication. Designed and implemented the entire pipeline end-to-end - from audio data collection and preprocessing to feature engineering, ML model training, and evaluation. Worked on improving accuracy under realistic noisy conditions.",
-      "tech_stack": ["Python", "Scikit-learn", "Librosa", "NumPy", "pandas", "scipy"],
+      "tech_stack": [
+        "Python",
+        "Scikit-learn",
+        "Librosa",
+        "NumPy",
+        "pandas",
+        "scipy"
+      ],
       "role": "Solo researcher",
-      "highlights": ["MFCC feature extraction", "Noise-robust preprocessing", "End-to-end ML pipeline"],
+      "highlights": [
+        "MFCC feature extraction",
+        "Noise-robust preprocessing",
+        "End-to-end ML pipeline"
+      ],
       "github_url": null,
       "period": "2025"
     },
     {
-      "id": "aws-audio-microservice",
+      "id": "voicemail-audio-manager",
       "name": "AWS Audio Processing Microservice",
       "category": "Cloud",
       "summary": "Microservice-architecture audio processing system on AWS.",
       "description": "Designed and built a microservice audio processing system on AWS. Handled Dockerizing applications, deploying behind a load balancer, designing asynchronous job queues, and implementing event-driven processing.",
-      "tech_stack": ["AWS (ECS, ALB, SQS, Lambda, S3, Cognito)", "Docker", "Node.js", "Terraform"],
+      "tech_stack": [
+        "AWS (ECS, ALB, SQS, Lambda, S3, Cognito)",
+        "Docker",
+        "Node.js",
+        "Terraform"
+      ],
       "role": "team project",
-      "highlights": ["ECS Fargate deployment", "SQS async queue design", "Cognito auth integration"],
+      "highlights": [
+        "ECS Fargate deployment",
+        "SQS async queue design",
+        "Cognito auth integration"
+      ],
       "github_url": null,
       "period": "2025"
     },
@@ -30,9 +50,17 @@
       "category": "Mobile",
       "summary": "iOS prototype with BLE sensor integration for posture tracking.",
       "description": "Collaborative project with GravityFit. Developed a prototype iOS app that works with the TPro sensor for posture and core engagement tracking. Responsible for the BLE communication layer using CoreBluetooth.",
-      "tech_stack": ["Swift", "CoreBluetooth", "BLE"],
+      "tech_stack": [
+        "Swift",
+        "CoreBluetooth",
+        "BLE"
+      ],
       "role": "BLE communication lead (team project)",
-      "highlights": ["BLE device scanning and connection", "Real-time sensor data display", "Mock device development"],
+      "highlights": [
+        "BLE device scanning and connection",
+        "Real-time sensor data display",
+        "Mock device development"
+      ],
       "github_url": "https://github.com/Tokuhiro1103/TproApplication",
       "period": "2025"
     },
@@ -42,21 +70,39 @@
       "category": "Full-stack",
       "summary": "Full-stack music playlist app with REST API, React web, and React Native mobile.",
       "description": "Full-stack application with a Node.js/Express REST API, React web frontend, and React Native (Expo) mobile app. Features include JWT auth, playlist CRUD, shake-to-create, and push notifications.",
-      "tech_stack": ["React", "Node.js", "Express", "MongoDB", "React Native", "Expo"],
+      "tech_stack": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "React Native",
+        "Expo"
+      ],
       "role": "Full-stack developer",
-      "highlights": ["JWT authentication", "React Native mobile app", "Shake-to-create playlist feature"],
+      "highlights": [
+        "JWT authentication",
+        "React Native mobile app",
+        "Shake-to-create playlist feature"
+      ],
       "github_url": "https://github.com/Tokuhiro1103/Playlist",
       "period": "2025"
     },
     {
-      "id": "notakto-game",
+      "id": "notakto",
       "name": "Notakto Board Game",
       "category": "Game Dev",
       "summary": "Console board game in C# with SOLID principles and save/load system.",
       "description": "Console-based Notakto game (tic-tac-toe variant) with human vs human and human vs computer modes. Features undo/redo, save/load, and a help system. Designed with SOLID principles for extensibility.",
-      "tech_stack": ["C#", ".NET"],
+      "tech_stack": [
+        "C#",
+        ".NET"
+      ],
       "role": "Solo developer",
-      "highlights": ["SOLID architecture", "Undo/redo with history", "Extensible game framework"],
+      "highlights": [
+        "SOLID architecture",
+        "Undo/redo with history",
+        "Extensible game framework"
+      ],
       "github_url": "https://github.com/Tokuhiro1103/Nokutakto",
       "period": "2024"
     },
@@ -66,9 +112,18 @@
       "category": "Frontend",
       "summary": "Bilingual personal training website with Japanese/English switching.",
       "description": "Client-acquisition website for a personal trainer friend. Bilingual (Japanese/English) with responsive design and EmailJS contact form.",
-      "tech_stack": ["TypeScript", "React", "Tailwind CSS", "EmailJS"],
+      "tech_stack": [
+        "TypeScript",
+        "React",
+        "Tailwind CSS",
+        "EmailJS"
+      ],
       "role": "Solo developer",
-      "highlights": ["Bilingual language switching", "Responsive design", "EmailJS integration"],
+      "highlights": [
+        "Bilingual language switching",
+        "Responsive design",
+        "EmailJS integration"
+      ],
       "github_url": null,
       "period": "2025"
     },
@@ -78,33 +133,66 @@
       "category": "AI/ML",
       "summary": "Voice-enabled AI assistant for university students, built during a hackathon.",
       "description": "A voice-enabled AI assistant designed to help university students manage academic and social life. Combines conversational AI, calendar management, social dining matching, and real-time voice interaction into a full-stack application. Built during a hackathon.",
-      "tech_stack": ["React", "Tailwind CSS", "JavaScript", "Python", "FastAPI", "Supabase", "PostgreSQL", "Anthropic Claude Sonnet", "OpenAI Realtime API"],
+      "tech_stack": [
+        "React",
+        "Tailwind CSS",
+        "JavaScript",
+        "Python",
+        "FastAPI",
+        "Supabase",
+        "PostgreSQL",
+        "Anthropic Claude Sonnet",
+        "OpenAI Realtime API"
+      ],
       "role": "Frontend and feature developer (team project). Contributed to Smart Life Organizer and Social Dining Matcher features.",
-      "highlights": ["Smart Life Organizer for managing deadlines/exams/shifts", "Social Dining Matcher based on cuisine/budget/availability", "Voice interaction via OpenAI Realtime API", "Supabase authentication"],
+      "highlights": [
+        "Smart Life Organizer for managing deadlines/exams/shifts",
+        "Social Dining Matcher based on cuisine/budget/availability",
+        "Voice interaction via OpenAI Realtime API",
+        "Supabase authentication"
+      ],
       "github_url": null,
       "period": "2026"
     },
     {
-      "id": "practitioner-website",
+      "id": "hijiri-seitai",
       "name": "Practitioner Website",
       "category": "Frontend",
       "summary": "Bilingual website for a holistic bodywork practitioner in New Zealand.",
       "description": "Created a bilingual website for a friend working as a holistic bodywork (seitai) practitioner in New Zealand. Focused on communicating personality and philosophy in a clear, approachable way. The site helped with branding and led to new customers. Gained experience in client communication, domain purchase, and site publishing.",
-      "tech_stack": ["TypeScript", "React", "Tailwind CSS", "React Router"],
+      "tech_stack": [
+        "TypeScript",
+        "React",
+        "Tailwind CSS",
+        "React Router"
+      ],
       "role": "Solo developer",
-      "highlights": ["Japanese/English language toggle", "Mobile-first responsive design", "Multi-page routing with React Router", "Client needs translation into design"],
+      "highlights": [
+        "Japanese/English language toggle",
+        "Mobile-first responsive design",
+        "Multi-page routing with React Router",
+        "Client needs translation into design"
+      ],
       "github_url": null,
       "period": "2025"
     },
     {
-      "id": "code-network-hackathon",
+      "id": "my-future",
       "name": "Code Network Winter Hackathon Project",
       "category": "Frontend",
       "summary": "Government project tracking platform built during a two-day hackathon at QUT.",
       "description": "Built during a two-day winter hackathon by Code Network at QUT. The team created a platform for government teams to publish projects and progress updates so citizens can track what's happening. Personally responsible for the overall frontend implementation.",
-      "tech_stack": ["TypeScript", "React", "Tailwind CSS"],
+      "tech_stack": [
+        "TypeScript",
+        "React",
+        "Tailwind CSS"
+      ],
       "role": "Frontend lead (team project)",
-      "highlights": ["Login/register authentication flow", "Sidebar navigation layout", "Profile editing functionality"],
+      "highlights": [
+        "Login/register authentication flow",
+        "Sidebar navigation layout",
+        "Profile editing functionality"
+      ],
       "github_url": "https://github.com/Tokuhiro1103/my-Future-copy",
       "period": "2025"
     },
@@ -114,21 +202,43 @@
       "category": "Backend",
       "summary": "Mock music-themed e-commerce application built with Python and Flask.",
       "description": "Developed a mock e-commerce site for music-related items using Python and Flask. Implemented core web application building blocks end-to-end - routing, templates, form handling, and database persistence.",
-      "tech_stack": ["Python", "Flask", "HTML", "CSS", "Bootstrap", "SQLite"],
+      "tech_stack": [
+        "Python",
+        "Flask",
+        "HTML",
+        "CSS",
+        "Bootstrap",
+        "SQLite"
+      ],
       "role": "Solo developer",
-      "highlights": ["Product listing and detail pages", "Admin interface", "Flask form handling", "SQLite persistent storage"],
+      "highlights": [
+        "Product listing and detail pages",
+        "Admin interface",
+        "Flask form handling",
+        "SQLite persistent storage"
+      ],
       "github_url": "https://github.com/Tokuhiro1103/FantasticMusic",
       "period": "2024"
     },
     {
-      "id": "portfolio-old",
+      "id": "portfolio-website-old",
       "name": "Portfolio Website (Old Version)",
       "category": "Frontend",
       "summary": "First personal portfolio website built with React and Tailwind CSS.",
       "description": "First personal portfolio website to showcase skills, projects, and personal background. Features interactive navigation with smooth scrolling, responsive design, EmailJS contact form, and detailed project pages with individual routes.",
-      "tech_stack": ["React", "Tailwind CSS", "EmailJS", "JavaScript"],
+      "tech_stack": [
+        "React",
+        "Tailwind CSS",
+        "EmailJS",
+        "JavaScript"
+      ],
       "role": "Solo developer",
-      "highlights": ["Smooth scrolling animations", "Responsive design", "EmailJS contact form", "Individual project detail pages"],
+      "highlights": [
+        "Smooth scrolling animations",
+        "Responsive design",
+        "EmailJS contact form",
+        "Individual project detail pages"
+      ],
       "github_url": null,
       "period": "2025"
     },
@@ -138,9 +248,18 @@
       "category": "Frontend",
       "summary": "Personal blog sharing life in Australia and studies at QUT, built with Next.js.",
       "description": "A blog titled 'Tokkun no Blog' created to share information about life in Australia and studies at QUT with Japanese readers interested in studying abroad, while improving development skills through continuous iteration.",
-      "tech_stack": ["TypeScript", "Next.js", "Tailwind CSS"],
+      "tech_stack": [
+        "TypeScript",
+        "Next.js",
+        "Tailwind CSS"
+      ],
       "role": "Solo developer",
-      "highlights": ["Sidebar categories and tags", "Keyword search across posts", "Pagination", "Responsive design"],
+      "highlights": [
+        "Sidebar categories and tags",
+        "Keyword search across posts",
+        "Pagination",
+        "Responsive design"
+      ],
       "github_url": "https://github.com/Tokuhiro1103/my-blog",
       "period": "2025"
     },
@@ -150,11 +269,79 @@
       "category": "Cloud",
       "summary": "Web-based video processing app with FFmpeg transcoding, containerized and deployed on AWS.",
       "description": "Web-based video processing application allowing authenticated users to upload, manage, transcode, and download video files. Backend built with Node.js and Express, video processing handled using FFmpeg. Users can convert videos to MP4 with options for resizing, quality adjustment, grayscale, blur, and trimming. Dockerized and deployed on Amazon EC2 via ECR.",
-      "tech_stack": ["Node.js", "Express", "FFmpeg", "JWT", "HTML", "CSS", "JavaScript", "Docker", "AWS EC2", "Amazon ECR"],
+      "tech_stack": [
+        "Node.js",
+        "Express",
+        "FFmpeg",
+        "JWT",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Docker",
+        "AWS EC2",
+        "Amazon ECR"
+      ],
       "role": "Solo developer",
-      "highlights": ["JWT authentication", "FFmpeg transcoding with processing options", "File management with search/filter/sort/pagination", "Docker to ECR to EC2 deployment workflow"],
+      "highlights": [
+        "JWT authentication",
+        "FFmpeg transcoding with processing options",
+        "File management with search/filter/sort/pagination",
+        "Docker to ECR to EC2 deployment workflow"
+      ],
       "github_url": null,
       "period": "2025"
+    },
+    {
+      "id": "this-portfolio-site",
+      "name": "This Portfolio Site",
+      "category": "Full-stack",
+      "summary": "Toku's current portfolio website with an AI chatbot backed by his own MCP server.",
+      "description": "Personal portfolio website built with Next.js that showcases projects, skills and career history. Its AI chatbot sends visitors' questions to the Claude API with tool calling; Claude decides which tools to use, and the site runs them against Toku's separately deployed MCP server to answer with accurate, data-driven information.",
+      "tech_stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Anthropic Claude API",
+        "MCP",
+        "EmailJS"
+      ],
+      "role": "Solo developer (personal project)",
+      "highlights": [
+        "AI chatbot using Claude API tool calling against a custom MCP server",
+        "Project archive with category filter",
+        "Responsive design for desktop, tablet and mobile",
+        "EmailJS contact form"
+      ],
+      "github_url": null,
+      "period": null
+    },
+    {
+      "id": "portfolio-mcp-server",
+      "name": "Portfolio MCP Server",
+      "category": "AI/ML",
+      "summary": "Model Context Protocol server that exposes Toku's professional profile as a standardized API.",
+      "description": "Python MCP server that makes Toku's skills, projects, career history, hobbies and values available to any MCP client. It powers the chatbot on his portfolio website and can also be used from Claude Desktop, showing that one MCP server can serve several clients.",
+      "tech_stack": [
+        "Python",
+        "FastMCP",
+        "ChromaDB",
+        "Sentence Transformers",
+        "multilingual-e5-base",
+        "Docker",
+        "Starlette",
+        "Uvicorn"
+      ],
+      "role": "Solo developer (personal project)",
+      "highlights": [
+        "RAG search over curated documents with multilingual-e5-base (English and Japanese queries)",
+        "Structured tools for projects, skills, work history and job-description skill matching",
+        "Resources and prompt templates",
+        "Bearer token authentication and rate limiting",
+        "stdio and Streamable HTTP transports"
+      ],
+      "github_url": null,
+      "period": null
     }
   ]
 }

@@ -62,3 +62,29 @@ def test_get_skills_by_category(tools):
 def test_get_work_history_has_entries(tools):
     data = tools("get_work_history")()
     assert data and "error" not in data
+
+
+# ---------- renamed project IDs (stage 3) ----------
+
+from src.projects_data import RENAMED_PROJECT_IDS, load_projects  # noqa: E402
+
+
+def test_renamed_ids_point_to_existing_projects_and_are_not_reused():
+    ids = {p["id"] for p in load_projects()}
+    for old, new in RENAMED_PROJECT_IDS.items():
+        assert new in ids, f"{old} -> {new}: target missing"
+        assert old not in ids, f"{old} is still a live ID"
+
+
+@pytest.mark.parametrize("old,new", sorted(RENAMED_PROJECT_IDS.items()))
+def test_old_project_ids_still_work(tools, old, new):
+    assert tools("get_project_detail")(project_id=old)["id"] == new
+
+
+def test_project_resource_accepts_old_ids():
+    from src.resources.projects import register_resources_projects
+
+    mcp = FastMCP("test")
+    register_resources_projects(mcp)
+    template = next(iter(mcp._resource_manager._templates.values()))
+    assert template.fn(project_id="notakto-game")["id"] == "notakto"
