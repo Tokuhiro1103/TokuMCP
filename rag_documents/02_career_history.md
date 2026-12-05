@@ -1,11 +1,13 @@
 # Career History
 
+## Toku's Career Path
+
 Toku's career path is: B2B Sales -> Customer Experience Consultant -> Master's in IT (Computer Science) -> AI Engineer.
 
-## Why He Changed Careers
+## Why Toku Changed Careers to Engineering
 
-While working as a sales representative, Toku often handled technical topics. Through product development work, he found a strong aptitude for requirements definition and technical problem solving.
+While working as a sales representative, Toku often handled technical topics. Through product development work, Toku found a strong aptitude for requirements definition and technical problem solving.
 
-## AI Software Engineer (2026-Present)
+## Toku's Current Role: AI Software Engineer (2026-Present)
 
-Currently working on Proof of Concept projects including building RAG systems and MCP servers.
+Toku is currently working as an AI Software Engineer on Proof of Concept projects, including building RAG systems and MCP servers.

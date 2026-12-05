@@ -1,9 +1,15 @@
 # Development Environment and Tools
 
-Main environment: Windows 11 with WSL (Ubuntu), Cursor IDE, and VS Code.
+## Toku's Editor and Operating System
 
-Python workflow: uv package management.  
+Toku's main environment: Windows 11 with WSL (Ubuntu), Cursor IDE, and VS Code.
+
+## Toku's Package Management
+
+Python workflow: uv package management.
+
 JavaScript/TypeScript workflow: npm.
 
-Version control: Git/GitHub.  
-Deployment experience includes AWS, Docker, and Cloudflare Pages.
+## Version Control and Deployment
+
+Toku uses Git/GitHub for version control. Toku's deployment experience includes AWS, Docker, and Cloudflare Pages.
