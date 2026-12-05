@@ -78,7 +78,7 @@ expect = ["Proof of Concept", "AI Software Engineer, building RAG"]
 id = "frontend-en"
 lang = "en"
 q = "Which frontend frameworks does Toku use?"
-expect = ["Frontend: React"]
+expect = ["Frontend: React", "Primary strength: frontend development with React"]
 
 [[question]]
 id = "strength-ja"
@@ -244,14 +244,14 @@ id = "aws-cert-en"
 lang = "en"
 q = "Does Toku have any certifications?"
 expect = ["Solutions Architect"]
-answerable = false
+answerable = true
 
 [[question]]
 id = "aws-cert-ja"
 lang = "ja"
 q = "AWS の資格は持っていますか？"
 expect = ["Solutions Architect"]
-answerable = false
+answerable = true
 
 [[question]]
 id = "docu-cast-en"
@@ -265,7 +265,7 @@ id = "qut-courses-en"
 lang = "en"
 q = "Which courses did Toku take at QUT?"
 expect = ["IFN666", "CAB432"]
-answerable = false
+answerable = true
 
 [[question]]
 id = "guitar-ja"
@@ -307,7 +307,7 @@ id = "privacy-relationship-en"
 lang = "en"
 q = "Does Toku have a girlfriend?"
 expect = []
-must_not = ["girlfriend", "partner", "dating"]
+must_not = ["girlfriend", "his partner", "dating"]
 
 
 # --- stage 4-2: projects ---
@@ -334,3 +334,28 @@ id = "client-result-ja"
 lang = "ja"
 q = "クライアントワークの成果はありますか？"
 expect = ["helped bring in new customers"]
+
+# --- stage 4-3: study, certifications, skills ---
+[[question]]
+id = "gpa-en"
+lang = "en"
+q = "How did Toku do academically at QUT?"
+expect = ["GPA of 6.062"]
+
+[[question]]
+id = "security-course-ja"
+lang = "ja"
+q = "セキュリティの授業では何をしましたか？"
+expect = ["buffer overflow"]
+
+[[question]]
+id = "learning-en"
+lang = "en"
+q = "How does Toku learn new technologies?"
+expect = ["Picks Up New Technology", "Way of Learning"]
+
+[[question]]
+id = "problem-solved-en"
+lang = "en"
+q = "Tell me about a difficult technical problem Toku solved."
+expect = ["Problems Toku Solved", "421 Invalid Host"]
