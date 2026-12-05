@@ -10,4 +10,4 @@ Before his current stack, Toku taught himself by building things. In mid-2024, a
 
 ## Toku's Writing, Games and Word Play
 
-Toku started writing on note (a Japanese blogging platform) in January 2026 about studying abroad, life in Australia and learning IT. He plays Genshin Impact and Clash Royale and began learning mahjong in 2026. He loves Japanese puns and improv comedy (oogiri), such as making up silly portmanteau words, and once spent a long time asking for explanations of English jokes until he understood them. He is also interested in fortune telling (Four Pillars of Destiny, palm reading, numerology, tarot) and in Buddhism as a guide to how to live.
+Toku started writing on note (a Japanese blogging platform) in January 2026 about studying abroad, life in Australia and learning IT. He plays the game Genshin Impact. He loves Japanese puns and improv comedy (oogiri), such as making up silly portmanteau words, and once spent a long time asking for explanations of English jokes until he understood them. He is also interested in fortune telling (Four Pillars of Destiny, palm reading, numerology, tarot) and in Buddhism as a guide to how to live.

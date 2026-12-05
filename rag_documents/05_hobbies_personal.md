@@ -2,7 +2,7 @@
 
 ## Toku's Hobbies at a Glance
 
-Toku's hobbies: playing guitar (mainly J-Rock), poker tournaments (Texas Hold'em), cosplay, games (Genshin Impact, Clash Royale, and mahjong since 2026), word play and Japanese-style improv comedy (oogiri), writing on note about studying abroad and IT, and fortune telling such as Four Pillars of Destiny, palm reading and tarot. He also has an interest in Buddhism as a guide for how to live, not as an academic subject.
+Toku's hobbies: playing guitar (mainly J-Rock), poker tournaments (Texas Hold'em), cosplay, the game Genshin Impact, word play and Japanese-style improv comedy (oogiri), writing on note about studying abroad and IT, and fortune telling such as Four Pillars of Destiny, palm reading and tarot. He also has an interest in Buddhism as a guide for how to live, not as an academic subject.
 
 ## Sports and Outdoor Activities
 

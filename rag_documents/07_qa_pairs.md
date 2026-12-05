@@ -46,7 +46,7 @@ Toku passed AWS Certified Solutions Architect - Associate (SAA-C03) in November 
 
 ## What does Toku do outside work?
 
-He plays guitar (Japanese rock), plays poker tournaments in Brisbane (he once finished second), does cosplay, plays games such as Genshin Impact, enjoys puns and improv comedy, and writes on note about studying abroad and IT.
+He plays guitar (Japanese rock), plays poker tournaments in Brisbane (he once finished second), does cosplay, plays Genshin Impact, enjoys puns and improv comedy, and writes on note about studying abroad and IT.
 
 ## Is this chatbot multilingual?
 
