@@ -1,12 +1,12 @@
 {
   "skills": [
     { "name": "JavaScript", "category": "language", "proficiency": "advanced" },
-    { "name": "TypeScript", "category": "language", "proficiency": "intermediate" },
+    { "name": "TypeScript", "category": "language", "proficiency": "advanced" },
     { "name": "Python", "category": "language", "proficiency": "intermediate" },
     { "name": "C#", "category": "language", "proficiency": "intermediate" },
     { "name": "Swift", "category": "language", "proficiency": "beginner" },
     { "name": "React", "category": "framework", "proficiency": "advanced" },
-    { "name": "Next.js", "category": "framework", "proficiency": "intermediate" },
+    { "name": "Next.js", "category": "framework", "proficiency": "advanced" },
     { "name": "Node.js", "category": "framework", "proficiency": "intermediate" },
     { "name": "Express", "category": "framework", "proficiency": "intermediate" },
     { "name": "FastAPI", "category": "framework", "proficiency": "intermediate" },
@@ -19,14 +19,14 @@
     { "name": "LM Studio", "category": "ai_ml", "proficiency": "intermediate" },
     { "name": "Scikit-learn", "category": "ai_ml", "proficiency": "intermediate" },
     { "name": "RAG", "category": "ai_ml", "proficiency": "intermediate" },
-    { "name": "MCP", "category": "ai_ml", "proficiency": "beginner" },
-    { "name": "Anthropic Claude API", "category": "ai_ml", "proficiency": "beginner" },
+    { "name": "MCP", "category": "ai_ml", "proficiency": "intermediate" },
+    { "name": "Anthropic Claude API", "category": "ai_ml", "proficiency": "intermediate" },
     { "name": "OpenAI API", "category": "ai_ml", "proficiency": "beginner" },
     { "name": "AWS", "category": "infrastructure", "proficiency": "intermediate" },
     { "name": "Docker", "category": "infrastructure", "proficiency": "intermediate" },
-    { "name": "Terraform", "category": "infrastructure", "proficiency": "beginner" },
+    { "name": "Terraform", "category": "infrastructure", "proficiency": "intermediate" },
     { "name": "MongoDB", "category": "infrastructure", "proficiency": "intermediate" },
-    { "name": "PostgreSQL", "category": "infrastructure", "proficiency": "beginner" },
+    { "name": "PostgreSQL", "category": "infrastructure", "proficiency": "intermediate" },
     { "name": "Supabase", "category": "infrastructure", "proficiency": "beginner" },
     { "name": "SQLite", "category": "infrastructure", "proficiency": "beginner" },
     { "name": "FFmpeg", "category": "tool", "proficiency": "beginner" },
@@ -34,6 +34,10 @@
     { "name": "Communication", "category": "soft_skill", "proficiency": "advanced" },
     { "name": "Bilingual (JA/EN)", "category": "soft_skill", "proficiency": "advanced" },
     { "name": "Mentoring", "category": "soft_skill", "proficiency": "intermediate" },
-    { "name": "Requirements Definition", "category": "soft_skill", "proficiency": "intermediate" }
+    { "name": "Requirements Definition", "category": "soft_skill", "proficiency": "intermediate" },
+    { "name": ".NET (ASP.NET Core)", "category": "framework", "proficiency": "intermediate" },
+    { "name": "shadcn/ui", "category": "framework", "proficiency": "intermediate" },
+    { "name": "SQL Server", "category": "infrastructure", "proficiency": "beginner" },
+    { "name": "GCP (Cloud Run)", "category": "infrastructure", "proficiency": "beginner" }
   ]
 }

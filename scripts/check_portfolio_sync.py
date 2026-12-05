@@ -10,6 +10,7 @@ Usage:
 Checks:
   - projects: IDs (must match), titles, tech stacks
   - career:   the period of each job / degree
+  - skills:   every skill shown in the portfolio's SKILL section exists in skills.json
 
 Exit code 1 if any project exists on only one side (IDs must match), 0 otherwise.
 Other differences are reported for a human to review: some are intentional or
@@ -36,6 +37,7 @@ _SAME_TECH = {
     "tailwind": "tailwindcss",
     "awsec2": "ec2",
     "amazonecr": "ecr",
+    "reactjs": "react",
 }
 
 
@@ -109,6 +111,28 @@ def compare_career(portfolio: dict[str, dict], mcp: dict[str, dict]) -> list[str
     return notes
 
 
+def read_portfolio_skills(web_dir: Path) -> list[str]:
+    """Titles in web/data/skills.ts, e.g. 'C# / .NET'."""
+    text = (web_dir / "data" / "skills.ts").read_text(encoding="utf-8")
+    return re.findall(r'\{ id: "[^"]+", title: "([^"]+)", icon:', text)
+
+
+def read_mcp_skills() -> list[str]:
+    data = json.loads((ROOT / "data" / "public" / "skills.json").read_text(encoding="utf-8"))
+    return [s["name"] for s in data["skills"]]
+
+
+def compare_skills(portfolio: list[str], mcp: list[str]) -> list[str]:
+    """'C# / .NET' needs both 'C#' and '.NET'; 'GCP (Cloud Run)' counts as 'GCP' and 'Cloud Run'."""
+    known = {_norm(part) for name in mcp for part in _expand(name)}
+    notes = []
+    for title in portfolio:
+        missing = [part for part in (x.strip() for x in title.split(" / ")) if _norm(part) not in known]
+        if missing:
+            notes.append(f"skill:{_norm(title)}: {title!r} is shown in the portfolio but {missing} is not in skills.json")
+    return notes
+
+
 def compare(portfolio: dict[str, dict], mcp: dict[str, dict]) -> tuple[list[str], list[str]]:
     """Return (errors, notes)."""
     errors, notes = [], []
@@ -143,8 +167,10 @@ def main() -> int:
     mcp = read_mcp_projects()
     errors, notes = compare(portfolio, mcp)
     notes += compare_career(read_portfolio_career(args.portfolio), read_mcp_career())
+    portfolio_skills = read_portfolio_skills(args.portfolio)
+    notes += compare_skills(portfolio_skills, read_mcp_skills())
 
-    print(f"portfolio: {len(portfolio)} projects, mcp: {len(mcp)} projects")
+    print(f"portfolio: {len(portfolio)} projects, {len(portfolio_skills)} skills; mcp: {len(mcp)} projects")
     for line in errors:
         print(f"ERROR  {line}")
     known = []

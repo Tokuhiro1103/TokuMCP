@@ -1,4 +1,4 @@
-from scripts.check_portfolio_sync import _expand, _norm, _org_key, compare
+from scripts.check_portfolio_sync import _expand, _norm, _org_key, compare, compare_skills
 
 
 def test_tech_names_are_normalised():
@@ -23,3 +23,10 @@ def test_missing_project_is_an_error_and_tech_gap_is_a_note():
     errors, notes = compare(portfolio, mcp)
     assert errors == ["b: only in the portfolio"]
     assert len(notes) == 1 and "Docker" in notes[0]
+
+
+def test_portfolio_skills_must_exist_in_mcp_skills():
+    mcp = ["React", "C#", ".NET (ASP.NET Core)", "Git"]
+    assert compare_skills(["React.js", "C# / .NET", "Git"], mcp) == []
+    notes = compare_skills(["PostgreSQL", "C# / Java"], mcp)
+    assert len(notes) == 2 and "PostgreSQL" in notes[0] and "Java" in notes[1]

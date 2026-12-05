@@ -23,7 +23,7 @@
       "role": "AI Software Engineer",
       "period": "Feb 2026 - Present",
       "location": "Brisbane, Australia",
-      "description": "Building RAG systems, MCP server development, and AI proof-of-concept projects.",
+      "description": "Freelance AI software engineer working on two client projects in parallel: an automated proofreading web app for technical documents (rules plus an LLM, Next.js and FastAPI) and the automation of a desktop publishing application. Also built RAG proofs of concept with local LLMs and verified MCP servers.",
       "current": true
     },
     {
