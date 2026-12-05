@@ -84,9 +84,9 @@ def test_tool_error_does_not_leak_internal_details(monkeypatch, caplog):
     def boom(_name):
         raise FileNotFoundError(r"C:\secret\path\skills.json")
 
-    monkeypatch.setattr(skills_module, "load_json", boom)
     mcp = FastMCP("test")
-    skills_module.register_tools_skills(mcp)
+    skills_module.register_tools_skills(mcp)  # registration reads the data (for the description)
+    monkeypatch.setattr(skills_module, "load_json", boom)  # ...so break loading only afterwards
     tool = mcp._tool_manager.get_tool("get_skills")
     result = tool.fn()
     assert result == {"error": "Failed to load skills."}

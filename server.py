@@ -1,3 +1,4 @@
+import inspect
 import os
 import sys
 
@@ -35,6 +36,11 @@ register_resources_projects(mcp)
 register_prompts_interview(mcp)
 register_prompts_evaluate_fit(mcp)
 register_prompts_summarize(mcp)
+
+# Tool descriptions come from docstrings, which keep their source indentation.
+# Clients (the portfolio passes them to Claude) get the cleaned text.
+for _tool in mcp._tool_manager.list_tools():
+    _tool.description = inspect.cleandoc(_tool.description or "")
 
 
 class HostRewriteMiddleware:

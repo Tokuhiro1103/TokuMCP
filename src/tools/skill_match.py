@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import re
 
+from typing import Annotated
+
 from mcp.server.fastmcp import FastMCP
+from pydantic import Field
 
 from src.config import load_json
 from src.security.filters import sanitize_response
@@ -75,9 +78,12 @@ def find_mentioned_skills(job_description: str, skills: list[dict]) -> list[dict
 
 def register_tools_skill_match(mcp: FastMCP) -> None:
     @mcp.tool()
-    def check_skill_match(job_description: str) -> dict:
+    def check_skill_match(
+        job_description: Annotated[str, Field(description="The job description text to analyze.")],
+    ) -> dict:
         """List which of Toku's skills a job description mentions, with his proficiency in each.
 
+        Use this when asked how well Toku fits a specific role or job description.
         Returns material for judging fit, not a score: requirements the job asks for
         that are not in Toku's skill list must be judged from the job description itself.
         """

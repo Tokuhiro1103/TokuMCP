@@ -10,7 +10,10 @@ from src.tools.errors import tool_error
 def register_tools_work_history(mcp: FastMCP) -> None:
     @mcp.tool()
     def get_work_history() -> dict:
-        """Return education and work experience history."""
+        """Return Toku's education and work experience history.
+
+        Use this when asked about Toku's career, education, or work experience.
+        """
         try:
             work_history = load_json("work_history.json")
             return sanitize_response(work_history)

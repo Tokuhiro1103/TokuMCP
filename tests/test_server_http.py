@@ -106,3 +106,14 @@ def test_accepted_requests_are_access_logged(client, session, caplog):
     with caplog.at_level(logging.INFO, logger="mcp_access"):
         _call(client, session, "tools/list", {}, rpc_id=6)
     assert any(r.name == "mcp_access" for r in caplog.records)
+
+
+def test_tool_definitions_are_clean_and_self_describing(client, session):
+    """The portfolio passes these definitions straight to Claude (stage 3-3)."""
+    tools = {t["name"]: t for t in _call(client, session, "tools/list", {}, rpc_id=7)["tools"]}
+    for tool in tools.values():
+        assert "Use this" in tool["description"]  # tells Claude when to pick the tool
+        assert "\n        " not in tool["description"]  # docstring indentation removed
+        for name, prop in tool["inputSchema"].get("properties", {}).items():
+            assert prop.get("description"), f"{tool['name']}.{name} has no description"
+    assert "'AI/ML'" in tools["get_projects"]["inputSchema"]["properties"]["category"]["description"]
