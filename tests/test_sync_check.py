@@ -1,4 +1,4 @@
-from scripts.check_portfolio_sync import _expand, _norm, _org_key, compare, compare_skills
+from scripts.check_portfolio_sync import _expand, _norm, _org_key, compare, compare_certifications, compare_skills
 
 
 def test_tech_names_are_normalised():
@@ -30,3 +30,12 @@ def test_portfolio_skills_must_exist_in_mcp_skills():
     assert compare_skills(["React.js", "C# / .NET", "Git"], mcp) == []
     notes = compare_skills(["PostgreSQL", "C# / Java"], mcp)
     assert len(notes) == 2 and "PostgreSQL" in notes[0] and "Java" in notes[1]
+
+
+def test_portfolio_certifications_must_be_in_resume():
+    mcp = ["AWS Certified Solutions Architect - Associate (SAA-C03, Nov 2026)", "IELTS Academic 6.5 (Dec 2025)"]
+    ok = [{"id": "aws", "org": "AWS", "role": "Certified Solutions Architect – Associate"},
+          {"id": "ielts", "org": "IELTS", "role": "Academic, Overall 6.5"}]
+    assert compare_certifications(ok, mcp) == []
+    stale = [{"id": "ielts", "org": "IELTS", "role": "Academic, Overall 7.0"}]
+    assert len(compare_certifications(stale, mcp)) == 1

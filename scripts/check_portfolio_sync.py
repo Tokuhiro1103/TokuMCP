@@ -11,6 +11,7 @@ Checks:
   - projects: IDs (must match), titles, tech stacks
   - career:   the period of each job / degree
   - skills:   every skill shown in the portfolio's SKILL section exists in skills.json
+  - certs:    every certification in the portfolio's CAREER section is in resume.json
 
 Exit code 1 if any project exists on only one side (IDs must match), 0 otherwise.
 Other differences are reported for a human to review: some are intentional or
@@ -87,10 +88,42 @@ def _org_key(name: str) -> str:
     return re.sub(r"[^a-z]", "", re.sub(r"\(.*?\)", "", name.lower()))
 
 
+_CAREER_ENTRY = re.compile(r'id: "([^"]+)",\s*period: "([^"]+)",\s*org: "([^"]+)",\s*role: "([^"]+)"')
+
+
+def _career_block(text: str, name: str) -> str:
+    """The `export const <name> ... = [ ... ];` part of career.ts."""
+    m = re.search(rf"export const {name}\b.*?\n\];", text, re.S)
+    return m.group(0) if m else ""
+
+
 def read_portfolio_career(web_dir: Path) -> dict[str, dict]:
     text = (web_dir / "data" / "career.ts").read_text(encoding="utf-8")
-    entries = re.findall(r'id: "([^"]+)",\s*period: "([^"]+)",\s*org: "([^"]+)"', text)
-    return {_org_key(org): {"id": eid, "org": org, "period": period} for eid, period, org in entries}
+    block = _career_block(text, "workEntries") + _career_block(text, "educationEntries")
+    entries = _CAREER_ENTRY.findall(block)
+    return {_org_key(org): {"id": eid, "org": org, "period": period} for eid, period, org, _role in entries}
+
+
+def read_portfolio_certifications(web_dir: Path) -> list[dict]:
+    text = (web_dir / "data" / "career.ts").read_text(encoding="utf-8")
+    entries = _CAREER_ENTRY.findall(_career_block(text, "certificationEntries"))
+    return [{"id": eid, "org": org, "role": role} for eid, _period, org, role in entries]
+
+
+def read_mcp_certifications() -> list[str]:
+    data = json.loads((ROOT / "data" / "public" / "resume.json").read_text(encoding="utf-8"))
+    return data.get("certifications", [])
+
+
+def compare_certifications(portfolio: list[dict], mcp: list[str]) -> list[str]:
+    """A portfolio certification matches when one resume.json entry names both its org and its score/title."""
+    notes = []
+    for cert in portfolio:
+        words = [_norm(cert["org"])] + [_norm(w) for w in re.findall(r"[A-Za-z]{4,}|\d+(?:\.\d+)?", cert["role"])
+                                        if w.lower() not in {"certified", "academic", "overall"}]
+        if not any(all(w in _norm(m) for w in words) for m in mcp):
+            notes.append(f"cert:{cert['id']}: {cert['org']} {cert['role']!r} is shown in the portfolio but not in resume.json")
+    return notes
 
 
 def read_mcp_career() -> dict[str, dict]:
@@ -169,6 +202,7 @@ def main() -> int:
     notes += compare_career(read_portfolio_career(args.portfolio), read_mcp_career())
     portfolio_skills = read_portfolio_skills(args.portfolio)
     notes += compare_skills(portfolio_skills, read_mcp_skills())
+    notes += compare_certifications(read_portfolio_certifications(args.portfolio), read_mcp_certifications())
 
     print(f"portfolio: {len(portfolio)} projects, {len(portfolio_skills)} skills; mcp: {len(mcp)} projects")
     for line in errors:
