@@ -27,9 +27,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # Differences that are known and accepted for now (shown as "known", not "DIFF").
-KNOWN_DIFFERENCES = {
-    "career:qut": "QUT end month (Nov vs Dec 2025) is on hold until the user decides (portfolio DAT-03).",
-}
+# Example: "career:qut": "QUT end month is on hold until the user decides."
+KNOWN_DIFFERENCES: dict[str, str] = {}
 
 # Different spellings of the same technology, after normalisation (see _norm).
 _SAME_TECH = {
