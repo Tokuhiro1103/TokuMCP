@@ -55,22 +55,35 @@ class HostRewriteMiddleware:
         await self.app(scope, receive, send)
 
 
+def build_http_app(
+    api_key: str = MCP_API_KEY,
+    per_minute: int = RATE_LIMIT_PER_MINUTE,
+):
+    """
+    The HTTP (Streamable HTTP, /mcp) app with every middleware, as deployed.
+
+    Request order, outermost first:
+      HostRewrite -> EnsureAccept -> ApiKeyAuth -> RateLimit -> AccessLog -> MCP
+    (add_middleware puts each new middleware outside the previous ones.)
+    Tests build the app with this function so they exercise the real stack.
+    """
+    app = mcp.streamable_http_app()
+    app.add_middleware(JsonAccessLogMiddleware)
+    app.add_middleware(InMemoryRateLimitMiddleware, config=RateLimitConfig(per_minute=per_minute))
+    app.add_middleware(ApiKeyAuthMiddleware, config=ApiKeyAuthConfig(api_key=api_key))
+    app = EnsureStreamableHttpAcceptMiddleware(app)
+    # Cloud Run のドメインを localhost に書き換えて DNS rebinding 保護を回避
+    return HostRewriteMiddleware(app)
+
+
 if __name__ == "__main__":
     transport = os.environ.get("MCP_TRANSPORT", MCP_TRANSPORT)
     if len(sys.argv) > 1:
         transport = sys.argv[1]
 
     if transport == "http":
-        app = mcp.streamable_http_app()
-        app.add_middleware(JsonAccessLogMiddleware)
-        app.add_middleware(InMemoryRateLimitMiddleware, config=RateLimitConfig(per_minute=RATE_LIMIT_PER_MINUTE))
-        app.add_middleware(ApiKeyAuthMiddleware, config=ApiKeyAuthConfig(api_key=MCP_API_KEY))
-        app = EnsureStreamableHttpAcceptMiddleware(app)
-        # Cloud Run のドメインを localhost に書き換えて DNS rebinding 保護を回避
-        app = HostRewriteMiddleware(app)
-
         import uvicorn  # pyright: ignore[reportMissingImports]
 
-        uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", str(PORT))))
+        uvicorn.run(build_http_app(), host="0.0.0.0", port=int(os.environ.get("PORT", str(PORT))))
     else:
         mcp.run(transport="stdio")

@@ -23,3 +23,7 @@ include = ["src*"]
 dev = [
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+# server.py lives at the project root (outside src/), so tests need the root on sys.path.
+pythonpath = ["."]
