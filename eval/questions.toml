@@ -1,0 +1,215 @@
+# RAG evaluation set (stage 2-1).
+#
+# Each [[question]] is one search query sent to search_about_toku's retriever.
+#   expect  : the correct chunk contains AT LEAST ONE of these phrases (case-insensitive).
+#             Matching by text (not file name) keeps the set valid when documents are
+#             split or renamed.
+#   answerable = false : the current documents do not cover this yet (filled in stage 4).
+#             These are reported separately and do not count toward the score.
+#
+# Run:  uv run python scripts/eval_rag.py --label <name>
+
+# ---------- Profile ----------
+[[question]]
+id = "origin-en"
+lang = "en"
+q = "Where is Toku from?"
+expect = ["Osaka, Japan"]
+
+[[question]]
+id = "origin-ja"
+lang = "ja"
+q = "Tokuさんはどこの出身ですか？"
+expect = ["Osaka, Japan"]
+
+[[question]]
+id = "english-en"
+lang = "en"
+q = "What languages does Toku speak?"
+expect = ["IELTS"]
+
+[[question]]
+id = "english-ja"
+lang = "ja"
+q = "英語はどのくらい話せますか？"
+expect = ["IELTS"]
+
+[[question]]
+id = "bachelor-en"
+lang = "en"
+q = "What did Toku study at university?"
+expect = ["Sociology"]
+
+[[question]]
+id = "master-ja"
+lang = "ja"
+q = "大学院はどこに通っていましたか？"
+expect = ["Queensland University of Technology"]
+
+# ---------- Career ----------
+[[question]]
+id = "why-engineer-en"
+lang = "en"
+q = "Why did Toku change careers from sales to engineering?"
+expect = ["aptitude for requirements definition"]
+
+[[question]]
+id = "why-engineer-ja"
+lang = "ja"
+q = "なぜ営業からエンジニアに転職したのですか？"
+expect = ["aptitude for requirements definition"]
+
+[[question]]
+id = "current-job-en"
+lang = "en"
+q = "What is Toku working on now?"
+expect = ["Proof of Concept", "AI Software Engineer, building RAG"]
+
+[[question]]
+id = "current-job-ja"
+lang = "ja"
+q = "今はどんな仕事をしていますか？"
+expect = ["Proof of Concept", "AI Software Engineer, building RAG"]
+
+# ---------- Skills ----------
+[[question]]
+id = "frontend-en"
+lang = "en"
+q = "Which frontend frameworks does Toku use?"
+expect = ["Frontend: React"]
+
+[[question]]
+id = "strength-ja"
+lang = "ja"
+q = "一番得意な技術は何ですか？"
+expect = ["Primary strength", "strongest areas"]
+
+[[question]]
+id = "cloud-en"
+lang = "en"
+q = "Does Toku have cloud experience?"
+expect = ["Cloud/Infrastructure", "Deployment experience includes AWS"]
+
+[[question]]
+id = "projects-en"
+lang = "en"
+q = "What projects has Toku built?"
+expect = ["Representative examples"]
+
+# ---------- Personal ----------
+[[question]]
+id = "hobbies-ja"
+lang = "ja"
+q = "趣味は何ですか？"
+expect = ["Toku enjoys guitar"]
+
+[[question]]
+id = "sports-en"
+lang = "en"
+q = "Does Toku play any sports?"
+expect = ["basketball"]
+
+[[question]]
+id = "boat-license-ja"
+lang = "ja"
+q = "船の免許を持っていますか？"
+expect = ["small vessel"]
+
+[[question]]
+id = "goal-en"
+lang = "en"
+q = "What kind of engineer does Toku want to become?"
+expect = ["versatile engineer"]
+
+[[question]]
+id = "work-style-ja"
+lang = "ja"
+q = "どんな進め方で開発するのが好きですか？"
+expect = ["iterative development"]
+
+# ---------- Environment / research ----------
+[[question]]
+id = "ide-en"
+lang = "en"
+q = "What editor or IDE does Toku use?"
+expect = ["Cursor IDE"]
+
+[[question]]
+id = "python-tool-ja"
+lang = "ja"
+q = "Pythonのパッケージ管理には何を使っていますか？"
+expect = ["uv package management"]
+
+[[question]]
+id = "research-en"
+lang = "en"
+q = "What research did Toku do at QUT?"
+expect = ["breath sounds", "MFCC"]
+
+[[question]]
+id = "research-ja"
+lang = "ja"
+q = "大学院ではどんな研究をしましたか？"
+expect = ["breath sounds", "MFCC"]
+
+[[question]]
+id = "security-study-en"
+lang = "en"
+q = "What did Toku learn about cybersecurity?"
+expect = ["DDoS"]
+
+[[question]]
+id = "multilingual-en"
+lang = "en"
+q = "Can I ask this chatbot questions in Japanese?"
+expect = ["multilingual", "Japanese and English queries"]
+
+# ---------- Not covered yet (stage 4) ----------
+[[question]]
+id = "notakto-hard-en"
+lang = "en"
+q = "What was the hardest part of building Notakto?"
+expect = []
+answerable = false
+
+[[question]]
+id = "jarvis-role-ja"
+lang = "ja"
+q = "JARVISではどんな役割を担当しましたか？"
+expect = []
+answerable = false
+
+[[question]]
+id = "cx-job-en"
+lang = "en"
+q = "What did Toku do as a customer experience consultant?"
+expect = []
+answerable = false
+
+[[question]]
+id = "sales-result-ja"
+lang = "ja"
+q = "営業時代にどんな成果を出しましたか？"
+expect = []
+answerable = false
+
+[[question]]
+id = "teamwork-en"
+lang = "en"
+q = "How does Toku work in a team?"
+expect = []
+answerable = false
+
+[[question]]
+id = "why-australia-ja"
+lang = "ja"
+q = "なぜオーストラリアを選んだのですか？"
+expect = []
+answerable = false
+
+[[question]]
+id = "bfb-stack-en"
+lang = "en"
+q = "What tech stack did the BFB FIT website use?"
+expect = []
+answerable = false

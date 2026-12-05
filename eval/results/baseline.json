@@ -1,0 +1,282 @@
+{
+  "label": "baseline",
+  "top_k": 5,
+  "summary": {
+    "all": {
+      "n": 25,
+      "hit1": 0.68,
+      "hit3": 0.88,
+      "mrr": 0.7733333333333333
+    },
+    "en": {
+      "n": 14,
+      "hit1": 0.5714285714285714,
+      "hit3": 0.7857142857142857,
+      "mrr": 0.6666666666666667
+    },
+    "ja": {
+      "n": 11,
+      "hit1": 0.8181818181818182,
+      "hit3": 1.0,
+      "mrr": 0.9090909090909091
+    }
+  },
+  "rows": [
+    {
+      "id": "origin-en",
+      "lang": "en",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.6519
+    },
+    {
+      "id": "origin-ja",
+      "lang": "ja",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.6141
+    },
+    {
+      "id": "english-en",
+      "lang": "en",
+      "answerable": true,
+      "rank": 2,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.675
+    },
+    {
+      "id": "english-ja",
+      "lang": "ja",
+      "answerable": true,
+      "rank": 2,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.5487
+    },
+    {
+      "id": "bachelor-en",
+      "lang": "en",
+      "answerable": true,
+      "rank": 3,
+      "top_source": "05_hobbies_personal.md",
+      "top_score": 0.677
+    },
+    {
+      "id": "master-ja",
+      "lang": "ja",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "01_basic_profile.md",
+      "top_score": 0.4595
+    },
+    {
+      "id": "why-engineer-en",
+      "lang": "en",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "02_career_history.md",
+      "top_score": 0.7439
+    },
+    {
+      "id": "why-engineer-ja",
+      "lang": "ja",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "02_career_history.md",
+      "top_score": 0.633
+    },
+    {
+      "id": "current-job-en",
+      "lang": "en",
+      "answerable": true,
+      "rank": 2,
+      "top_source": "04_projects.md",
+      "top_score": 0.6547
+    },
+    {
+      "id": "current-job-ja",
+      "lang": "ja",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "02_career_history.md",
+      "top_score": 0.5724
+    },
+    {
+      "id": "frontend-en",
+      "lang": "en",
+      "answerable": true,
+      "rank": null,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.7145
+    },
+    {
+      "id": "strength-ja",
+      "lang": "ja",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.5236
+    },
+    {
+      "id": "cloud-en",
+      "lang": "en",
+      "answerable": true,
+      "rank": null,
+      "top_source": "04_projects.md",
+      "top_score": 0.671
+    },
+    {
+      "id": "projects-en",
+      "lang": "en",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "04_projects.md",
+      "top_score": 0.6953
+    },
+    {
+      "id": "hobbies-ja",
+      "lang": "ja",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "05_hobbies_personal.md",
+      "top_score": 0.5964
+    },
+    {
+      "id": "sports-en",
+      "lang": "en",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "05_hobbies_personal.md",
+      "top_score": 0.6872
+    },
+    {
+      "id": "boat-license-ja",
+      "lang": "ja",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "05_hobbies_personal.md",
+      "top_score": 0.5731
+    },
+    {
+      "id": "goal-en",
+      "lang": "en",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "06_values_goals.md",
+      "top_score": 0.7109
+    },
+    {
+      "id": "work-style-ja",
+      "lang": "ja",
+      "answerable": true,
+      "rank": 2,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.5526
+    },
+    {
+      "id": "ide-en",
+      "lang": "en",
+      "answerable": true,
+      "rank": null,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.6507
+    },
+    {
+      "id": "python-tool-ja",
+      "lang": "ja",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "08_development_environment.md",
+      "top_score": 0.5718
+    },
+    {
+      "id": "research-en",
+      "lang": "en",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "09_academic_research.md",
+      "top_score": 0.7133
+    },
+    {
+      "id": "research-ja",
+      "lang": "ja",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "09_academic_research.md",
+      "top_score": 0.5567
+    },
+    {
+      "id": "security-study-en",
+      "lang": "en",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "09_academic_research.md",
+      "top_score": 0.6351
+    },
+    {
+      "id": "multilingual-en",
+      "lang": "en",
+      "answerable": true,
+      "rank": 1,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.719
+    },
+    {
+      "id": "notakto-hard-en",
+      "lang": "en",
+      "answerable": false,
+      "rank": null,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.5157
+    },
+    {
+      "id": "jarvis-role-ja",
+      "lang": "ja",
+      "answerable": false,
+      "rank": null,
+      "top_source": "04_projects.md",
+      "top_score": 0.488
+    },
+    {
+      "id": "cx-job-en",
+      "lang": "en",
+      "answerable": false,
+      "rank": null,
+      "top_source": "02_career_history.md",
+      "top_score": 0.6714
+    },
+    {
+      "id": "sales-result-ja",
+      "lang": "ja",
+      "answerable": false,
+      "rank": null,
+      "top_source": "02_career_history.md",
+      "top_score": 0.5367
+    },
+    {
+      "id": "teamwork-en",
+      "lang": "en",
+      "answerable": false,
+      "rank": null,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.689
+    },
+    {
+      "id": "why-australia-ja",
+      "lang": "ja",
+      "answerable": false,
+      "rank": null,
+      "top_source": "07_qa_pairs.md",
+      "top_score": 0.5406
+    },
+    {
+      "id": "bfb-stack-en",
+      "lang": "en",
+      "answerable": false,
+      "rank": null,
+      "top_source": "03_technical_skills.md",
+      "top_score": 0.572
+    }
+  ]
+}
