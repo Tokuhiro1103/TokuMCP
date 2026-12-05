@@ -185,22 +185,19 @@ answerable = false
 id = "cx-job-en"
 lang = "en"
 q = "What did Toku do as a customer experience consultant?"
-expect = []
-answerable = false
+expect = ["restaurant owners"]
 
 [[question]]
 id = "sales-result-ja"
 lang = "ja"
 q = "営業時代にどんな成果を出しましたか？"
-expect = []
-answerable = false
+expect = ["Taiwan"]
 
 [[question]]
 id = "teamwork-en"
 lang = "en"
 q = "How does Toku work in a team?"
-expect = []
-answerable = false
+expect = ["IFN553", "mock device"]
 
 [[question]]
 id = "why-australia-ja"
@@ -221,8 +218,7 @@ answerable = false
 id = "freelance-detail-en"
 lang = "en"
 q = "What kind of work does Toku do as a freelance AI engineer?"
-expect = ["freelance"]
-answerable = false
+expect = ["freelance contract"]
 
 [[question]]
 id = "ai-experience-ja"
@@ -234,8 +230,7 @@ expect = ["RAG"]
 id = "strengths-en"
 lang = "en"
 q = "What are Toku's strengths?"
-expect = ["strength"]
-answerable = false
+expect = ["Main Strength"]
 
 [[question]]
 id = "best-project-ja"
