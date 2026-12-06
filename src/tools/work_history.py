@@ -13,6 +13,8 @@ def register_tools_work_history(mcp: FastMCP) -> None:
         """Return Toku's education and work experience history.
 
         Use this when asked about Toku's career, education, or work experience.
+        It holds short facts only; for what he did in a job in detail, why he changed
+        careers, or what he learned, also call search_about_toku.
         """
         try:
             work_history = load_json("work_history.json")

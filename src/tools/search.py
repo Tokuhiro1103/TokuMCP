@@ -18,8 +18,15 @@ def register_tools_search(mcp: FastMCP) -> None:
     ) -> dict:
         """Search Toku's public profile knowledge base with semantic RAG retrieval.
 
-        Use this for open-ended questions about Toku's background, personality, hobbies,
-        values, career motivation, or anything the more specific tools do not cover.
+        This knowledge base holds the detailed write-ups: for every project and job, the
+        background, his role, the challenges and how he solved them, decisions and
+        lessons; plus his strengths, working style, values, hobbies and an FAQ
+        (e.g. which project he put the most effort into).
+
+        Use this for open-ended questions, and also alongside the structured tools
+        whenever a question asks why or how, about challenges, problems solved,
+        decisions, lessons, or which project / experience matters most to him: the
+        structured tools only return short facts.
         """
         try:
             hits = query_public_collection(query=query, top_k=DEFAULT_TOP_K)

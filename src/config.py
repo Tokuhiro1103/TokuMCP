@@ -21,7 +21,10 @@ MCP_TRANSPORT = os.getenv("MCP_TRANSPORT", "stdio")  # stdio | http
 PORT = int(os.getenv("PORT", "8000"))
 # Strip so a trailing newline from Secret Manager / shell piping doesn't break auth.
 MCP_API_KEY = os.getenv("MCP_API_KEY", "").strip()
-RATE_LIMIT_PER_MINUTE = int(os.getenv("RATE_LIMIT_PER_MINUTE", "30"))
+# Per client IP. Every chat visitor reaches this server through the portfolio's
+# server (one client), and one chat question makes about 4-6 MCP requests, so this
+# is the whole site's budget. Per-visitor limits live in the portfolio (SEC-09).
+RATE_LIMIT_PER_MINUTE = int(os.getenv("RATE_LIMIT_PER_MINUTE", "120"))
 # Number of proxies in front of the app that append to X-Forwarded-For.
 # Cloud Run (run.app URL) = 1. Set 0 to ignore the header (direct exposure).
 TRUSTED_PROXY_HOPS = int(os.getenv("TRUSTED_PROXY_HOPS", "1"))

@@ -49,9 +49,11 @@ def register_tools_projects(mcp: FastMCP) -> None:
     def get_project_detail(
         project_id: Annotated[str, Field(description=f"Project ID from get_projects (e.g. {example_ids}).")],
     ) -> dict:
-        """Return detailed information for one project: description, role, tech stack, highlights.
+        """Return the structured summary of one project: description, role, tech stack, highlights.
 
-        Use this when asked about a specific project.
+        Use this when asked about a specific project. It holds short facts only; for the
+        challenges he faced, how he solved them, design decisions or lessons learned,
+        also call search_about_toku.
         """
         try:
             project = find_project(project_id)
