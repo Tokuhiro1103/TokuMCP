@@ -35,7 +35,7 @@ def _rpc_result(response) -> dict:
 @pytest.fixture(scope="module")
 def client():
     # One app per test module: FastMCP's session manager can only start once per process.
-    with TestClient(build_http_app(api_key=KEY, per_minute=1000)) as c:
+    with TestClient(build_http_app(api_key=KEY, per_minute=1000, allowed_hosts=["testserver"])) as c:
         yield c
 
 
@@ -88,17 +88,35 @@ def test_resources_and_prompts_are_listed(client, session):
     assert {"evaluate_fit", "interview_toku", "summarize_toku"} <= {p["name"] for p in prompts}
 
 
-def test_rejected_requests_are_not_rate_limited_or_logged(caplog):
-    """Documents current behaviour (SEC-08): auth runs outside the rate limiter and
-    the access log, so failed attempts are neither throttled nor recorded."""
+def test_rejected_requests_are_rate_limited_and_logged(caplog):
+    """SEC-08: logging and rate limiting run outside auth, so failed attempts
+    are throttled and recorded too."""
     # No `with`: the lifespan (MCP session manager) is not started, which is fine
     # because every request here is rejected before it reaches MCP.
-    c = TestClient(build_http_app(api_key=KEY, per_minute=2))
+    c = TestClient(build_http_app(api_key=KEY, per_minute=2, allowed_hosts=["testserver"]))
     with caplog.at_level(logging.INFO):
-        codes = [c.post("/mcp", json={}, headers={"Authorization": "Bearer wrong"}).status_code for _ in range(5)]
-    assert codes == [401] * 5  # never 429
-    access_log = [r for r in caplog.records if r.name == "mcp_access"]
-    assert access_log == []  # no access-log line for the rejected requests
+        codes = [c.post("/mcp", json={}, headers={"Authorization": "Bearer wrong"}).status_code for _ in range(4)]
+    assert codes == [401, 401, 429, 429]
+    statuses = [json.loads(r.getMessage())["status"] for r in caplog.records if r.name == "mcp_access"]
+    assert statuses == [401, 401, 429, 429]
+
+
+def test_repeated_wrong_keys_lock_out_the_ip():
+    """After 5 wrong keys the IP gets 429 for a while, even with the right key."""
+    c = TestClient(build_http_app(api_key=KEY, per_minute=1000, allowed_hosts=["testserver"]))
+    codes = [c.post("/mcp", json={}, headers={"Authorization": "Bearer wrong"}).status_code for _ in range(5)]
+    assert codes == [401] * 5
+    locked = c.post("/mcp", json={}, headers=AUTH)
+    assert locked.status_code == 429
+    assert int(locked.headers["Retry-After"]) > 0
+
+
+def test_unknown_host_and_foreign_origin_are_rejected(client, session):
+    """SEC-04: DNS rebinding protection checks Host and Origin (after auth)."""
+    body = {"jsonrpc": "2.0", "id": 9, "method": "tools/list", "params": {}}
+    assert client.post("/mcp", json=body, headers={**session, "Host": "evil.example.com"}).status_code == 421
+    assert client.post("/mcp", json=body, headers={**session, "Origin": "https://evil.example.com"}).status_code == 403
+    assert client.post("/mcp", json=body, headers=session).status_code == 200
 
 
 def test_accepted_requests_are_access_logged(client, session, caplog):

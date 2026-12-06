@@ -25,6 +25,14 @@ RATE_LIMIT_PER_MINUTE = int(os.getenv("RATE_LIMIT_PER_MINUTE", "30"))
 # Number of proxies in front of the app that append to X-Forwarded-For.
 # Cloud Run (run.app URL) = 1. Set 0 to ignore the header (direct exposure).
 TRUSTED_PROXY_HOPS = int(os.getenv("TRUSTED_PROXY_HOPS", "1"))
+# Host header values the HTTP server accepts (DNS rebinding protection), comma-separated,
+# e.g. "toku-portfolio-mcp-xxxxx.a.run.app". localhost is always allowed.
+ALLOWED_HOSTS = [h.strip() for h in os.getenv("MCP_ALLOWED_HOSTS", "").split(",") if h.strip()]
+# Lock out an IP for AUTH_LOCKOUT_SECONDS after AUTH_MAX_FAILURES wrong keys
+# within AUTH_FAILURE_WINDOW_SECONDS (slows down key guessing, SEC-08).
+AUTH_MAX_FAILURES = int(os.getenv("AUTH_MAX_FAILURES", "5"))
+AUTH_FAILURE_WINDOW_SECONDS = int(os.getenv("AUTH_FAILURE_WINDOW_SECONDS", "600"))
+AUTH_LOCKOUT_SECONDS = int(os.getenv("AUTH_LOCKOUT_SECONDS", "900"))
 
 
 def load_json(filename: str) -> Any:

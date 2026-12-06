@@ -1,8 +1,10 @@
 import inspect
+import logging
 import os
 import sys
 
 from mcp.server.fastmcp import FastMCP  # pyright: ignore[reportMissingImports]
+from mcp.server.transport_security import TransportSecuritySettings  # pyright: ignore[reportMissingImports]
 
 from src.prompts.evaluate import register_prompts_evaluate_fit
 from src.prompts.interview import register_prompts_interview
@@ -15,7 +17,16 @@ from src.tools.search import register_tools_search
 from src.tools.skill_match import register_tools_skill_match
 from src.tools.skills import register_tools_skills
 from src.tools.work_history import register_tools_work_history
-from src.config import MCP_API_KEY, MCP_TRANSPORT, PORT, RATE_LIMIT_PER_MINUTE
+from src.config import (
+    ALLOWED_HOSTS,
+    AUTH_FAILURE_WINDOW_SECONDS,
+    AUTH_LOCKOUT_SECONDS,
+    AUTH_MAX_FAILURES,
+    MCP_API_KEY,
+    MCP_TRANSPORT,
+    PORT,
+    RATE_LIMIT_PER_MINUTE,
+)
 from src.security.auth import ApiKeyAuthConfig, ApiKeyAuthMiddleware
 from src.security.http_compat import EnsureStreamableHttpAcceptMiddleware
 from src.security.logger import JsonAccessLogMiddleware
@@ -43,43 +54,58 @@ for _tool in mcp._tool_manager.list_tools():
     _tool.description = inspect.cleandoc(_tool.description or "")
 
 
-class HostRewriteMiddleware:
-    """Cloud Run のホスト名を localhost に書き換えて DNS リバインディング保護を回避する。"""
+def _transport_security(allowed_hosts: list[str]) -> TransportSecuritySettings:
+    """Accept only our own Host names (DNS rebinding protection, SEC-04).
 
-    def __init__(self, app):
-        self.app = app
-
-    async def __call__(self, scope, receive, send):
-        if scope["type"] == "http":
-            headers = dict(scope.get("headers", []))
-            port = os.environ.get("PORT", str(PORT))
-            new_host = f"localhost:{port}".encode()
-            scope["headers"] = [
-                (k, new_host) if k == b"host" else (k, v)
-                for k, v in scope.get("headers", [])
-            ]
-        await self.app(scope, receive, send)
+    Browsers send no Origin for the portfolio's server-to-server calls, so only
+    local origins are allowed; a page on another site calling this server from
+    a browser gets 403.
+    """
+    return TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=["127.0.0.1:*", "localhost:*", "[::1]:*", *allowed_hosts],
+        allowed_origins=["http://127.0.0.1:*", "http://localhost:*", "http://[::1]:*"],
+    )
 
 
 def build_http_app(
     api_key: str = MCP_API_KEY,
     per_minute: int = RATE_LIMIT_PER_MINUTE,
+    allowed_hosts: list[str] | None = None,
 ):
     """
     The HTTP (Streamable HTTP, /mcp) app with every middleware, as deployed.
 
     Request order, outermost first:
-      HostRewrite -> EnsureAccept -> ApiKeyAuth -> RateLimit -> AccessLog -> MCP
-    (add_middleware puts each new middleware outside the previous ones.)
+      EnsureAccept -> AccessLog -> RateLimit -> ApiKeyAuth (+ lockout) -> MCP (Host/Origin check)
+    add_middleware puts each new middleware OUTSIDE the previous ones, so they are
+    added innermost first. Logging and rate limiting sit outside auth so that
+    rejected requests are also counted and recorded (SEC-08).
     Tests build the app with this function so they exercise the real stack.
     """
+    hosts = ALLOWED_HOSTS if allowed_hosts is None else allowed_hosts
+    if not hosts:
+        logging.getLogger(__name__).warning(
+            "MCP_ALLOWED_HOSTS is empty: only localhost Host headers are accepted (others get 421)."
+        )
+    security = _transport_security(hosts)
+    mcp.settings.transport_security = security
     app = mcp.streamable_http_app()
-    app.add_middleware(JsonAccessLogMiddleware)
+    # FastMCP creates its session manager only once per process and keeps the
+    # settings it was created with; update them so every build uses `hosts`.
+    mcp._session_manager.security_settings = security
+    app.add_middleware(
+        ApiKeyAuthMiddleware,
+        config=ApiKeyAuthConfig(
+            api_key=api_key,
+            max_failures=AUTH_MAX_FAILURES,
+            failure_window=AUTH_FAILURE_WINDOW_SECONDS,
+            lockout=AUTH_LOCKOUT_SECONDS,
+        ),
+    )
     app.add_middleware(InMemoryRateLimitMiddleware, config=RateLimitConfig(per_minute=per_minute))
-    app.add_middleware(ApiKeyAuthMiddleware, config=ApiKeyAuthConfig(api_key=api_key))
-    app = EnsureStreamableHttpAcceptMiddleware(app)
-    # Cloud Run のドメインを localhost に書き換えて DNS rebinding 保護を回避
-    return HostRewriteMiddleware(app)
+    app.add_middleware(JsonAccessLogMiddleware)
+    return EnsureStreamableHttpAcceptMiddleware(app)
 
 
 if __name__ == "__main__":
