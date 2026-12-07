@@ -22,4 +22,4 @@ Toku renders and looks at every generated document or screen, and checks for reg
 
 ## How Toku Uses AI in Development
 
-Toku uses AI as a sounding board and reviewer, but keeps judgement and verification for himself. He gives the AI the real code or data, asks it for options and makes the decision himself, always verifies the output, prevents irreversible actions or work outside the scope, and records decisions with their reasons.
+Toku uses AI as a sounding board and reviewer, but keeps judgement and verification for himself. He gives the AI the real code or data, asks it for options and makes the decision himself, always verifies the output, prevents irreversible actions or work outside the scope, and records decisions with their reasons. In short, implementation and investigation go to the AI, while the specification, scope, final decisions and verification stay with him (see "How Toku Uses AI in Development" for details).

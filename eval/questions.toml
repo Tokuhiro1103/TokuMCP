@@ -384,3 +384,41 @@ id = "hobbies-en"
 lang = "en"
 q = "What does Toku do outside work?"
 expect = ["Toku's hobbies", "plays guitar"]
+
+# --- RAG update 2026-12-07: new personal apps and autumn 2026 freelance work ---
+[[question]]
+id = "recent-personal-ja"
+lang = "ja"
+q = "最近の個人開発は？"
+expect = ["Range Notes", "Power Number Trainer"]
+
+[[question]]
+id = "range-notes-ja"
+lang = "ja"
+q = "Range Notes とは？"
+expect = ["Range Notes (レンジノート) is a personal web app"]
+
+[[question]]
+id = "power-number-en"
+lang = "en"
+q = "What is the Power Number Trainer?"
+expect = ["Power Number Trainer (パワーナンバー暗記アプリ) is a personal web app"]
+
+[[question]]
+id = "work-design-ja"
+lang = "ja"
+q = "業務委託ではどんな設計をした？"
+expect = ["event-sourcing style", "integration API"]
+
+[[question]]
+id = "ai-dev-en"
+lang = "en"
+q = "How does Toku use AI in development?"
+expect = ["implementation and investigation go to the AI", "implementation and investigation to the AI"]
+
+[[question]]
+id = "role-change-ja"
+lang = "ja"
+q = "今の仕事で役割はどう変わりましたか？"
+expect = ["role grew"]
+

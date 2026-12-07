@@ -34,3 +34,36 @@ Working on both projects in parallel showed Toku that "development using LLMs" c
 - Costs grow with document volume in one, and with the number of conversations in the other.
 
 Toku uses this comparison to explain how he decides where an LLM belongs.
+
+## Toku's Role on the Publishing Automation Project from September to December 2026
+
+In the second sprint (late September to early December 2026) the project grew into a set of agents that run together on one machine: a translation agent (owned by a colleague), a progress-management agent and a verification agent. Toku's role grew from one feature to the design of the verification agent and the whole workflow, coordinating other developers' work, and facing the client. Over this period (excluding merge commits) he wrote about 70% of the sprint's commits.
+
+- He designed and built almost all of the new progress-management agent, server and screens.
+- He wrote the requirements and design for the verification agent and split the work for another developer, who built the first version; Toku then integrated it, wrote the change instructions for the second version and implemented them.
+- He redesigned the workflow stages with the client's real operations in mind.
+- He presented progress and demos in the regular client meetings, and wrote the reports, minutes and setup guides.
+- When a change touched a colleague's area, he documented it and shared it, and listed decisions that needed that owner's confirmation instead of deciding alone.
+
+## The Progress-Management Agent Toku Built
+
+Its purpose is to show the progress of each job by language, stage (translation, layout, verification, proofreading, delivery and so on) and file, to tell people what to do next and by when, to keep an audit trail, and to produce productivity metrics.
+
+- Event-sourcing style design: the translation agent writes events to an append-only log, and the progress agent only reads that log and builds its state from it, so the translation code is untouched. It remembers how far it has read, skips half-written lines, saves in batches of 500 lines in one transaction so it can resume after a crash, and detects when a log has been recreated.
+- Rules map each event type to a function, and only the rules write the state tables (a single writer). The state can always be rebuilt from the records, and a replay tool and tests check that replaying gives the same result.
+- The audit records are append-only: database triggers reject updates and deletes.
+- It uses the SQLite built into Node.js 22, to avoid adding dependencies, with WAL mode, busy timeouts and write locks taken up front. Excel export writes the .xlsx ZIP format directly, and a small launcher starts all three processes together.
+- The screens (home, job list, job board with tabs per stage, metrics and notifications) were built against a fake progress API and sample data first, so the UI could be developed in parallel.
+- It is locked down to the machine it runs on, and checks where each request comes from so that other websites cannot call it.
+
+## The Verification Agent and the Workflow Redesign
+
+- The verification agent first collects facts from the publishing application and from PDFs, then judges them with pure functions that take only the facts and the settings. This makes the judgement testable with table-driven tests and lets the system re-judge from saved facts when someone approves a difference.
+- In the second version Toku added, among others: checks for missing or extra paragraphs and for the table of contents, approving an accepted difference from the Japanese version only within that job (it reappears if the difference changes), detecting paragraphs left untranslated, and a delivery checklist.
+- He redesigned the workflow so translation and layout became separate stages, added a stage for producing delivery data after final proof (print PDF, its verification, web PDF and the package, completing automatically), and moved final acceptance to the end.
+- Some requirements changed so the system runs fully on a single machine; Toku compared the options and rewrote the requirements for that setup. He proposed dropping e-mail notifications after listing the concerns (a mail server, account registration, and only sending while the PC is on), and the client agreed.
+
+## Testing on the Publishing Automation Project (Autumn 2026)
+
+The progress-management and verification agents have roughly 300 automated tests (December 2026), using Node's built-in test runner. They run without the publishing application, the network or translation tools, by swapping in fake APIs and fake fact collectors, and a generated event log that imitates a real job checks that the counts match the mock-ups and that rebuilding gives the same numbers. He also wrote manual test procedures and checked them on real machines.
+

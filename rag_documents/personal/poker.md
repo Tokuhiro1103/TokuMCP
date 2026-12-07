@@ -2,7 +2,7 @@
 
 ## How Toku Plays Poker
 
-Toku has played Texas Hold'em since 2023, starting before he moved to Australia. He plays live tournaments in Brisbane, mainly the pub tournaments of the Australian Poker League (APL), which are usually turbo events without antes. He studies by bringing his own hands back for review and asking whether a play was a mistake, and he built his own interactive hand-range chart tool in React (with position and stack-size settings). He is planning a small web app to memorise "power numbers" for push-or-fold decisions late in tournaments.
+Toku has played Texas Hold'em since 2023, starting before he moved to Australia. He plays live tournaments in Brisbane, mainly the pub tournaments of the Australian Poker League (APL), which are usually turbo events without antes. He studies by bringing his own hands back for review and asking whether a play was a mistake, and he built his own interactive hand-range chart tool in React (with position and stack-size settings). In October 2026 he built two more study apps: Range Notes, which compares his pre-flop ranges with reference ranges hand by hand, and the Power Number Trainer, which drills push-or-fold decisions late in tournaments.
 
 ## Toku's Poker Results
 

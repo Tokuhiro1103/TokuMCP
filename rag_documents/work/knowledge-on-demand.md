@@ -6,6 +6,8 @@ Since February 2026 Toku has worked as an AI Software Engineer at Knowledge On D
 
 Toku's freelance work covers AI Proof of Concept (PoC) projects (designing the evaluation, implementing, assessing results, organising issues, proposing improvements and reporting), building RAG systems and MCP servers, front-end development, and technical research. Since autumn 2026 he has worked on two client projects in parallel: an automated proofreading web app for technical documents, and the automation of desktop publishing (DTP, 組版).
 
+From September to December 2026 his role on both projects grew from building individual features to design, client-facing work and coordinating other developers. On the proofreading app he became the owner of the integration API, implemented proofreading rules and ran the releases; on the publishing automation he built the progress-management agent, designed and integrated the verification agent, redesigned the workflow, and presented to the client. He wrote roughly 60% and 70% of the commits on the two projects over that period.
+
 ## Toku's First AI Proof of Concept: A Local Multimodal RAG System
 
 Toku's first assignment at Knowledge On Demand (February 2026) was a RAG (retrieval-augmented generation) system that runs entirely on a local machine. He built it with LM Studio, the gemma-3-4b model and LangChain, with Chroma as the vector store and a multilingual sentence-transformers embedding model. It reads PDF, text and Markdown files.
