@@ -432,6 +432,59 @@
       ],
       "github_url": "https://github.com/Tokuhiro1103/Job_Application_Tracker_Sub",
       "period": "2026"
+    },
+    {
+      "id": "range-notes",
+      "name": "Poker Hand Range Notes",
+      "category": "Full-stack",
+      "summary": "Personal web app that records poker pre-flop ranges on a 13×13 grid and compares them with reference ranges hand by hand.",
+      "description": "Personal project built in about a week in October 2026 from a requirements document. Next.js 16 (App Router, Server Actions only), React 19, TypeScript, Tailwind CSS 4, Radix UI, Zustand for the editor and undo/redo, Zod for validation, Drizzle ORM and PostgreSQL (Docker locally, designed for Vercel and Neon). Paint ranges by tap or drag in 0.1% steps, compare reference, mine and the difference with +/−/≠ marks and a combo-weighted match rate. About 100 tests (Vitest unit and DB integration, Playwright end-to-end). Built with an AI coding assistant (Claude).",
+      "tech_stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Radix UI",
+        "Zustand",
+        "Zod",
+        "Drizzle ORM",
+        "PostgreSQL",
+        "Neon",
+        "Docker",
+        "Vitest",
+        "Playwright"
+      ],
+      "role": "Solo developer (personal project)",
+      "highlights": [
+        "Frequencies stored as integers in 0.1% units (no rounding errors)",
+        "Impossible situations excluded by simulating the order of action",
+        "Undo/redo as a history of differences; about 100 tests in three layers"
+      ],
+      "period": "2026"
+    },
+    {
+      "id": "power-number-trainer",
+      "name": "Power Number Trainer",
+      "category": "Full-stack",
+      "summary": "Study app for poker push-or-fold decisions: chart editor, flashcards, five quiz formats, spaced repetition and progress charts.",
+      "description": "Personal project built in October 2026 with Next.js 16 (App Router, Server Components and Server Actions), React 19, TypeScript, Tailwind CSS v4 and PostgreSQL (Docker locally, Neon in production). Trains the rule 'push if the hand's power number is at least M (stack ÷ 1.5, or ÷ 2.5 with antes) × players behind'. Spaced repetition per hand, quizzes that favour spots near the threshold, step-by-step explanations, and hand-drawn SVG charts. Built with an AI coding assistant (Claude).",
+      "tech_stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "PostgreSQL",
+        "Neon",
+        "Docker",
+        "SVG"
+      ],
+      "role": "Solo developer (personal project)",
+      "highlights": [
+        "Spaced repetition and extra questions near the decision threshold",
+        "Explanations generated from the numbers",
+        "One database layer for Neon (serverless) and a local connection pool"
+      ],
+      "period": "2026"
     }
   ]
 }

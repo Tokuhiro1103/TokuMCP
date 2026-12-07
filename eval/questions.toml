@@ -396,7 +396,7 @@ expect = ["Range Notes", "Power Number Trainer"]
 id = "range-notes-ja"
 lang = "ja"
 q = "Range Notes とは？"
-expect = ["Range Notes (レンジノート) is a personal web app"]
+expect = ["Range Notes, レンジノート) is a personal web app"]
 
 [[question]]
 id = "power-number-en"

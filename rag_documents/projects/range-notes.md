@@ -1,8 +1,8 @@
-# Range Notes: Toku's Poker Pre-flop Range Manager (Personal Project)
+# Poker Hand Range Notes (Range Notes): Toku's Poker Pre-flop Range Manager (Personal Project)
 
 ## What Range Notes Is
 
-Range Notes (レンジノート) is a personal web app Toku built in October 2026, over about one week, to study poker. It records pre-flop hand ranges on the standard 13×13 hand grid and compares a reference range (for example a GTO chart) with his own range, hand by hand. He built it to have his own study tool instead of relying on paid range viewers, and to see exactly where his ranges differ from the reference. It is a single-user app used for review away from the table, never during play.
+Poker Hand Range Notes (Range Notes, レンジノート) is a personal web app Toku built in October 2026, over about one week, to study poker. It records pre-flop hand ranges on the standard 13×13 hand grid and compares a reference range (for example a GTO chart) with his own range, hand by hand. He built it to have his own study tool instead of relying on paid range viewers, and to see exactly where his ranges differ from the reference. It is a single-user app used for review away from the table, never during play.
 
 Toku wrote a requirements document first and implemented the app from it, updating the document as the design changed.
 

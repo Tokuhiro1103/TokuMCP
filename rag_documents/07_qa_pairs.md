@@ -22,7 +22,7 @@ Toku says the project he put the most effort into is the Music Playlist full-sta
 
 ## What has Toku built recently in his own time? (最近の個人開発)
 
-In October 2026 Toku built two personal poker study apps with Next.js 16, TypeScript and PostgreSQL. Range Notes (レンジノート) records pre-flop ranges on a 13×13 grid and compares a reference range with his own, hand by hand, with a combo-weighted match rate; it has about 100 automated tests. The Power Number Trainer (パワーナンバー暗記アプリ) drills push-or-fold decisions with five quiz formats, spaced repetition and step-by-step explanations. Both were built with an AI coding assistant, with Toku owning the specification and checks.
+In October 2026 Toku built two personal poker study apps with Next.js 16, TypeScript and PostgreSQL. Poker Hand Range Notes (Range Notes, レンジノート) records pre-flop ranges on a 13×13 grid and compares a reference range with his own, hand by hand, with a combo-weighted match rate; it has about 100 automated tests. The Power Number Trainer (パワーナンバー暗記アプリ) drills push-or-fold decisions with five quiz formats, spaced repetition and step-by-step explanations. Both were built with an AI coding assistant, with Toku owning the specification and checks.
 
 ## What kind of design work does Toku do at work? (業務での設計)
 
