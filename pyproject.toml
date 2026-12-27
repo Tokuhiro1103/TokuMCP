@@ -8,8 +8,21 @@ dependencies = [
     "mcp[cli]>=1.27.2,<2",
     "chromadb>=1.5.0,<2.0.0",
     "sentence-transformers>=5.6.0,<6",
+    # Listed directly only so [tool.uv.sources] can pick the CPU build on Linux.
+    "torch>=2.15.0,<2.16",
     "python-dotenv>=1.0.1",
 ]
+
+# Cloud Run has no GPU. The default Linux torch wheel pulls in ~3 GB of CUDA
+# libraries, so on Linux (the Docker image) use the CPU-only build instead.
+# Windows and macOS wheels on PyPI are already CPU-only.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]
