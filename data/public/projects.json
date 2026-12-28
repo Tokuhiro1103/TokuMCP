@@ -142,7 +142,7 @@
         "Responsive design",
         "EmailJS integration"
       ],
-      "github_url": null,
+      "github_url": "https://github.com/Tokuhiro1103/BFB_FIT",
       "period": "2025"
     },
     {
@@ -191,7 +191,7 @@
         "Multi-page routing with React Router",
         "Client needs translation into design"
       ],
-      "github_url": null,
+      "github_url": "https://github.com/Tokuhiro1103/holistic-seitai",
       "period": "2025"
     },
     {
@@ -257,7 +257,7 @@
         "EmailJS contact form",
         "Individual project detail pages"
       ],
-      "github_url": null,
+      "github_url": "https://github.com/Tokuhiro1103/Portfolio1",
       "period": "2025"
     },
     {
@@ -361,7 +361,7 @@
         "Bearer token authentication and rate limiting",
         "stdio and Streamable HTTP transports"
       ],
-      "github_url": null,
+      "github_url": "https://github.com/Tokuhiro1103/TokuMCP",
       "period": null
     },
     {
@@ -460,6 +460,7 @@
         "Impossible situations excluded by simulating the order of action",
         "Undo/redo as a history of differences; about 100 tests in three layers"
       ],
+      "github_url": "https://github.com/Tokuhiro1103/poker_hand_range_app",
       "period": "2026"
     },
     {
@@ -484,6 +485,7 @@
         "Explanations generated from the numbers",
         "One database layer for Neon (serverless) and a local connection pool"
       ],
+      "github_url": "https://github.com/Tokuhiro1103/poker_power_number_app",
       "period": "2026"
     }
   ]
